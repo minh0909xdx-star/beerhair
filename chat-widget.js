@@ -5,11 +5,36 @@
  launcher.id='beer-chat-launcher';launcher.type='button';launcher.setAttribute('aria-expanded','false');
  launcher.innerHTML='✦ <span>Chat với AnhBeer Hair</span>';
  const panel=document.createElement('section');panel.id='beer-chat-panel';panel.setAttribute('aria-label','Trò chuyện với AnhBeer Hair');
- panel.innerHTML='<header class="bc-head"><div class="bc-avatar">H</div><div><strong>AnhBeer Hair</strong><div class="bc-status">Trợ lý tư vấn AnhBeer Hair</div></div><button class="bc-close" type="button" aria-label="Đóng">×</button></header><div class="bc-messages" aria-live="polite"><div class="bc-msg bot">AnhBeer Hair xin chào! ✨\\nMình có thể tư vấn sơ qua về dịch vụ, tham khảo giá và hướng dẫn đặt lịch. Bạn đang quan tâm điều gì?</div></div><div class="bc-quick"><button type="button">Bảng giá</button><button type="button">Tư vấn màu tóc</button><button type="button">Đặt lịch</button><button type="button">Gặp nhân viên</button></div><form class="bc-compose"><input aria-label="Tin nhắn" placeholder="Nhập tin nhắn..." autocomplete="off" maxlength="1500"><button type="submit" aria-label="Gửi">➤</button></form><div class="bc-foot">Tư vấn tham khảo · Cần đánh giá tóc? AnhBeer Hair sẽ hỗ trợ trực tiếp.</div>';
+ panel.innerHTML='<header class="bc-head"><div class="bc-avatar">H</div><div><strong>AnhBeer Hair</strong><div class="bc-status">Trợ lý tư vấn AnhBeer Hair</div></div><button class="bc-close" type="button" aria-label="Đóng">×</button></header><div class="bc-messages" aria-live="polite"><div class="bc-msg bot">AnhBeer Hair xin chào! ✨\nMình có thể tư vấn sơ qua về dịch vụ, tham khảo giá và hướng dẫn đặt lịch. Bạn đang quan tâm điều gì?</div></div><div class="bc-quick"><button type="button">Bảng giá</button><button type="button">Tư vấn màu tóc</button><button type="button">Đặt lịch</button><button type="button">Gặp nhân viên</button></div><form class="bc-compose"><input aria-label="Tin nhắn" placeholder="Nhập tin nhắn..." autocomplete="off" maxlength="1500"><button type="submit" aria-label="Gửi">➤</button></form><div class="bc-foot">Tư vấn tham khảo · Cần đánh giá tóc? AnhBeer Hair sẽ hỗ trợ trực tiếp.</div>';
  document.body.append(launcher,panel);
  const messages=panel.querySelector('.bc-messages'),form=panel.querySelector('form'),input=panel.querySelector('input');
  const history=[];
- const add=(text,who='bot')=>{const el=document.createElement('div');el.className='bc-msg '+who;el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el};
+ function getSizeReply(value){
+  const raw=value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const q=raw.replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  if(/\b(gia|gia ca|bao nhieu|tien|dat lich|booking|u dai|khuyen mai)\b/.test(q)) return '';
+  const all=/\bs\s+(?:size\s+)?m\s+(?:(?:va|hay)\s+)?(?:size\s+)?l\b/.test(q);
+  const size=/\b(size|co toc|kich thuoc toc)\b/.test(q);
+  const one=/\bsize\s+[sml]\b/.test(q);
+  const ask=/\b(la gi|la sao|nghia la gi|the nao|la size nao|size nao|size gi|phan biet|khac nhau|tinh the nao)\b/.test(q);
+  if(!(all||(size&&ask)||one&&/^size [sml]$/.test(q)))return '';
+  const label='Tiệm chia size theo độ dài tóc như sau:\n';
+  return label+'S: tóc ngắn ngang vai.\nM: tóc lỡ ngang lưng.\nL: tóc dài qua lưng.';
+ }
+ function renderBot(el,text){
+  const safe=String(text).replace(/\\r\\n|\\n|\\r/g,'\n');
+  const bold=/\*\*([^*\n]+)\*\*/g;
+  let start=0, match;
+  while((match=bold.exec(safe))){
+   el.append(document.createTextNode(safe.slice(start, match.index)));
+   const strong=document.createElement('strong');
+   strong.textContent=match[1];
+   el.append(strong);
+   start=bold.lastIndex;
+  }
+  el.append(document.createTextNode(safe.slice(start)));
+ }
+ const add=(text,who='bot')=>{const el=document.createElement('div');el.className='bc-msg '+who;if(who==='bot')renderBot(el,text);else el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el};
  const open=()=>{panel.classList.add('is-open');launcher.setAttribute('aria-expanded','true');input.focus()};
  const close=()=>{panel.classList.remove('is-open');launcher.setAttribute('aria-expanded','false')};
  launcher.addEventListener('click',()=>panel.classList.contains('is-open')?close():open());
@@ -17,6 +42,8 @@
  async function send(text){
   const value=(text||'').trim();if(!value)return;add(value,'user');input.value='';
   history.push({role:'user',content:value});
+  const sizeReply=getSizeReply(value);
+  if(sizeReply){add(sizeReply);history.push({role:'assistant',content:sizeReply});return;}
   if(!API_URL){add('Trợ lý AI đang chờ cấu hình máy chủ. Bạn có thể đặt lịch tại https://salonso.net/hikari-salon hoặc liên hệ Zalo 0397884473 nhé.');return;}
   const pending=add('AnhBeer Hair đang xem thông tin…');
   try{
