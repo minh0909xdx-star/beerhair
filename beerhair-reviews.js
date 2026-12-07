@@ -210,6 +210,7 @@
       try {
         const response = await request('reviews', drafts.payload(result), fetcher);
         if (response?.ok !== true) throw new Error(UNAVAILABLE);
+        if(typeof response.pushTicket==='string'&&/^(review|booking)\.[a-f0-9-]{36}\.\d{10}\.[A-Za-z0-9_-]{43}$/.test(response.pushTicket))void fetcher('https://hikari-hair-studio-2.vercel.app/api/beerhair-push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticket:response.pushTicket}),credentials:'omit',keepalive:true}).catch(()=>{});
         form.reset();
         drafts.clear();
         notice.textContent = 'Cảm ơn bạn! Đánh giá đã gửi và đang chờ Beer duyệt.';
