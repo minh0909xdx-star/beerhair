@@ -1,0 +1,6 @@
+Beerhair welcome audio (soft revision): “Chào bạn, cảm ơn bạn đã ghé. Cứ thong thả xem nhé.”
+Synthesized locally with VieNeu-TTS v3 Nano, using the bundled Mỹ Duyên storytelling preset. Phạm Nguyễn Ngọc Bảo, Apache License 2.0.
+Model: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano
+Project: https://github.com/pnnbao97/VieNeu-TTS
+License: https://www.apache.org/licenses/LICENSE-2.0
+Audio edited for a gentler tempo, a longer sentence pause and lower loudness. No model or preset files are hosted here.
