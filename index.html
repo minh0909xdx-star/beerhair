@@ -178,20 +178,35 @@
 <script>
 const music=document.getElementById('bgMusic'),toggle=document.getElementById('musicToggle');
 const cover=document.getElementById('introCover'),openCover=document.getElementById('openCover');
-let soundCloudWidget=null,musicPlaying=false,wantsMusic=false;
+let soundCloudWidget=null,widgetReady=false,musicPlaying=false;
 function setMusicPlaying(){musicPlaying=true;toggle.innerHTML='♫ <span>Tắt nhạc</span>';toggle.setAttribute('aria-pressed','true')}
 function setMusicPaused(){musicPlaying=false;toggle.innerHTML='♫ <span>Bật nhạc</span>';toggle.setAttribute('aria-pressed','false')}
-function playBackgroundMusic(){wantsMusic=true;if(soundCloudWidget){soundCloudWidget.play();setMusicPlaying()}}
-function pauseBackgroundMusic(){wantsMusic=false;if(soundCloudWidget){soundCloudWidget.pause()}setMusicPaused()}
+function playFromTap(){
+ if(!widgetReady||!soundCloudWidget){toggle.innerHTML='♫ <span>Nhạc đang tải…</span>';return}
+ // Called directly by a real tap so iOS Safari can authorize audio playback.
+ soundCloudWidget.play();
+ setMusicPlaying();
+}
+function pauseFromTap(){
+ if(soundCloudWidget&&widgetReady)soundCloudWidget.pause();
+ setMusicPaused();
+}
 function initSoundCloud(){
  if(!window.SC||!SC.Widget)return;
  soundCloudWidget=SC.Widget(music);
- soundCloudWidget.bind(SC.Widget.Events.READY,()=>{if(wantsMusic)playBackgroundMusic()});
- soundCloudWidget.bind(SC.Widget.Events.PAUSE,()=>{if(!wantsMusic)setMusicPaused()});
- soundCloudWidget.bind(SC.Widget.Events.FINISH,()=>{wantsMusic=false;setMusicPaused()});
+ soundCloudWidget.bind(SC.Widget.Events.READY,()=>{widgetReady=true;toggle.innerHTML='♫ <span>Bật nhạc</span>'});
+ soundCloudWidget.bind(SC.Widget.Events.PLAY,()=>setMusicPlaying());
+ soundCloudWidget.bind(SC.Widget.Events.PAUSE,()=>setMusicPaused());
+ soundCloudWidget.bind(SC.Widget.Events.FINISH,()=>setMusicPaused());
 }
 const scApi=document.createElement('script');scApi.src='https://w.soundcloud.com/player/api.js';scApi.onload=initSoundCloud;document.head.appendChild(scApi);
-openCover.addEventListener('click',()=>{cover.classList.add('is-opening');playBackgroundMusic();setTimeout(()=>cover.remove(),1250)});
-toggle.addEventListener('click',()=>{if(musicPlaying||wantsMusic)pauseBackgroundMusic();else playBackgroundMusic()});
+openCover.addEventListener('click',()=>{
+ cover.classList.add('is-opening');
+ playFromTap();
+ setTimeout(()=>cover.remove(),1250);
+});
+toggle.addEventListener('click',()=>{
+ if(musicPlaying)pauseFromTap();else playFromTap();
+});
 </script></body></html>
 
