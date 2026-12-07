@@ -24,6 +24,86 @@
 .intro-cover.is-opening .cover-card{transform:rotateY(-8deg) rotateX(5deg) scale(1.08);opacity:0;transition:transform 1s ease,opacity .85s ease .35s}
 @media(max-height:650px){.cover-card{height:70vh;min-height:360px}.cm-mark{width:85px;height:85px;font-size:34px;margin-bottom:20px}.cover-tap{margin-top:22px}}
 </style>
+
+/* Responsive layout: desktop, tablet and mobile */
+@media (min-width: 1200px) {
+  .wrap { width: min(1160px, calc(100% - 64px)); }
+  .hero { min-height: min(820px, 82vh); }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .service-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .wrap { width: calc(100% - 48px); }
+  .nav { gap: 14px; }
+  .links { gap: 14px; font-size: 9px; }
+  .hero { min-height: 640px; }
+  .about { gap: 32px; }
+  .about-art { min-height: 430px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+  .wrap { width: calc(100% - 32px); }
+  .top { padding: 16px 0; }
+  .nav { flex-direction: column; gap: 13px; }
+  .logo { font-size: 24px; text-align: center; }
+  .links { width: 100%; justify-content: center; flex-wrap: wrap; gap: 10px 17px; font-size: 9px; }
+  .nav > .btn { padding: 11px 18px; }
+  .hero { min-height: 590px; padding: 30px 0; background-position: center 30%; }
+  .hero:before { inset: 13px; }
+  .hero:after { inset: 22px; }
+  .hero-inner { width: 100%; padding: 52px 28px; }
+  .hero h1 { font-size: clamp(32px, 9vw, 58px); letter-spacing: .025em; line-height: 1.08; overflow-wrap: anywhere; }
+  .hero .sub { font-size: clamp(8px, 2.3vw, 10px); letter-spacing: .2em; line-height: 1.8; }
+  .hero p { max-width: 340px; font-size: 16px; line-height: 1.55; }
+  .actions { gap: 9px; }
+  .actions .btn, .contact-links .btn { padding: 12px 14px; font-size: 9px; letter-spacing: .08em; }
+  .section { padding: 60px 0; }
+  .head { padding-inline: 6px; margin-bottom: 28px; }
+  .head h2, .about h2, .booking h2 { overflow-wrap: break-word; }
+  .head h2 { font-size: clamp(32px, 8vw, 46px); }
+  .about, .booking-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .about-art { min-height: 320px; }
+  .about-art span { font-size: clamp(27px, 7vw, 36px); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .look { min-width: 0; }
+  .look img { display: block; width: 100%; height: auto; max-width: 100%; object-fit: contain; }
+  .look div { padding: 11px; }
+  .look h3 { font-size: 18px; }
+  .look p { font-size: 10px; line-height: 1.45; }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .service { min-width: 0; padding: 18px 13px; }
+  .service h3 { font-size: 20px; }
+  .booking-grid { gap: 26px; }
+  .address { min-width: 0; padding-left: 18px; overflow-wrap: anywhere; }
+  .address .btn { max-width: 100%; white-space: normal; }
+  .footer .wrap { align-items: flex-start; }
+  .sticky { right: 12px; bottom: 12px; padding: 12px 15px; }
+  .sound-control { left: 12px; bottom: 12px; }
+  .sound-control button { padding: 11px 13px; }
+  .intro-cover { padding: 18px; }
+  .cover-wrap { width: min(390px, 90vw); }
+  .cover-card { height: min(500px, 68svh); min-height: 370px; }
+}
+@media (max-width: 390px) {
+  .wrap { width: calc(100% - 28px); }
+  .hero { min-height: 540px; }
+  .hero-inner { padding-inline: 25px; }
+  .hero h1 { font-size: clamp(29px, 8.3vw, 36px); letter-spacing: 0; }
+  .hero .sub { letter-spacing: .14em; }
+  .section { padding: 52px 0; }
+  .grid { gap: 8px; }
+  .look h3 { font-size: 16px; }
+  .service { padding: 15px 11px; }
+  .service h3 { font-size: 18px; }
+  .links { gap: 9px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
 </head>
 <body>
 <div class="intro-cover" id="introCover" role="dialog" aria-label="Mở trang AnhbeerDesign"><div class="cover-wrap"><div class="cover-kicker">A personal hair story</div><div class="cover-card" id="coverCard"><div class="cm-mark">CM</div><div class="cover-name">AnhbeerDesign</div><div class="cover-sub">HAIR BY ANH BEER</div><div class="cover-rule"></div><div class="cover-invite">A little world of hair & style</div><button class="cover-tap" id="openCover" type="button">Chạm để mở</button><div class="cover-hint">Mở trang · Bật nhạc nền</div></div></div></div>
@@ -106,62 +186,4 @@ function setMusicPaused(){musicPlaying=false;toggle.innerHTML='♫ <span>Play mu
 openCover.addEventListener('click',()=>{cover.classList.add('is-opening');sendYouTubeCommand('playVideo');setMusicPlaying();setTimeout(()=>cover.remove(),1250)});
 toggle.addEventListener('click',()=>{if(musicPlaying){sendYouTubeCommand('pauseVideo');setMusicPaused()}else{sendYouTubeCommand('playVideo');setMusicPlaying()}});
 </script></body></html>
-<style>
 
-/* Responsive proportion fix — mobile and small screens */
-@media (max-width: 760px) {
-  html, body { max-width: 100%; overflow-x: hidden; }
-  .wrap { width: min(100% - 32px, 560px); }
-  .hero { min-height: 560px; padding: 28px 0; }
-  .hero:before { inset: 14px; }
-  .hero:after { inset: 23px; }
-  .hero-inner { width: 100%; max-width: 560px; padding: 54px 34px; }
-  .hero h1 {
-    font-size: clamp(32px, 9vw, 54px);
-    letter-spacing: .035em;
-    line-height: 1.08;
-    overflow-wrap: anywhere;
-    margin: 20px 0 8px;
-  }
-  .hero .sub {
-    max-width: 100%;
-    font-size: clamp(8px, 2.3vw, 10px);
-    letter-spacing: .22em;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-  }
-  .hero p { max-width: 330px; font-size: 16px; line-height: 1.55; }
-  .actions { gap: 9px; }
-  .actions .btn, .contact-links .btn { padding: 12px 14px; font-size: 9px; letter-spacing: .1em; }
-  .head { padding-inline: 8px; }
-  .head h2, .about h2, .booking h2 { overflow-wrap: break-word; }
-  .about { gap: 24px; }
-  .about-art { min-height: 300px; }
-  .about-art:after { inset: 12px; }
-  .about p, .booking p { overflow-wrap: anywhere; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .look { min-width: 0; }
-  .look img { width: 100%; }
-  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .service { min-width: 0; padding: 19px 14px; }
-  .booking-grid { gap: 30px; }
-  .address { min-width: 0; overflow-wrap: anywhere; }
-  .address .btn { max-width: 100%; }
-  .footer .wrap { align-items: flex-start; }
-}
-@media (max-width: 390px) {
-  .wrap { width: calc(100% - 28px); }
-  .hero-inner { padding-inline: 30px; }
-  .hero h1 { font-size: clamp(29px, 8.4vw, 36px); letter-spacing: .015em; }
-  .hero .sub { letter-spacing: .16em; }
-  .hero:before { inset: 11px; }
-  .hero:after { inset: 18px; }
-  .section { padding: 54px 0; }
-  .grid { gap: 8px; }
-  .look h3 { font-size: 16px; }
-  .look p { font-size: 10px; line-height: 1.45; }
-  .service { padding: 16px 12px; }
-  .service h3 { font-size: 19px; }
-}
-
-</style>
