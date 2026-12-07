@@ -4,7 +4,11 @@
   "currency": "VND",
   "price_unit_note": "All prices are in thousands of VND (K). Example: 600 = 600,000 VND.",
   "size_legend": "S: tóc ngắn ngang vai; M: tóc lỡ ngang lưng; L: tóc dài qua lưng.",
-  "size_definitions": {"S": "tóc ngắn ngang vai", "M": "tóc lỡ ngang lưng", "L": "tóc dài qua lưng"},
+  "size_definitions": {
+    "S": "tóc ngắn ngang vai",
+    "M": "tóc lỡ ngang lưng",
+    "L": "tóc dài qua lưng"
+  },
   "contact": {
     "facebook": "HIKARI HAIR",
     "phone": "0397884473",
@@ -18,61 +22,211 @@
     {
       "category": "Tẩy tóc | Bleach hair",
       "items": [
-        {"name": "Tẩy Premium | Premium bleach", "prices_k": {"S": 600, "M": 900, "L": 1200}},
-        {"name": "Tẩy nối chân | Root bleach", "prices_k": {"M": 1400, "L": 1800}},
-        {"name": "Tẩy Highlight | Highlight bleach", "prices_k": {"M": 1400, "L": 2800}},
-        {"name": "Tẩy Balayage | Balayage bleach", "prices_k": {"S": 2700, "M": 3500, "L": 4000}}
+        {
+          "name": "Tẩy Premium | Premium bleach",
+          "prices_k": {
+            "S": 600,
+            "M": 900,
+            "L": 1200
+          }
+        },
+        {
+          "name": "Tẩy nối chân | Root bleach",
+          "prices_k": {
+            "M": 1400,
+            "L": 1800
+          }
+        },
+        {
+          "name": "Tẩy Highlight | Highlight bleach",
+          "prices_k": {
+            "M": 1400,
+            "L": 2800
+          }
+        },
+        {
+          "name": "Tẩy Balayage | Balayage bleach",
+          "prices_k": {
+            "S": 2700,
+            "M": 3500,
+            "L": 4000
+          }
+        }
       ]
     },
     {
       "category": "Dịch vụ bổ trợ | Supporting services",
       "items": [
-        {"name": "Nâng tone | Tone adjustment", "prices_k_ordered": [300, 400, 500], "size_mapping_unspecified": true},
-        {"name": "Rửa nền | Base cleansing", "prices_k_ordered": [300, 400], "size_mapping_unspecified": true},
-        {"name": "Bóc màu | Color removal", "prices_k_ordered": [1000, 1500], "size_mapping_unspecified": true}
+        {
+          "name": "Nâng tone | Tone adjustment",
+          "prices_k_ordered": [
+            300,
+            400,
+            500
+          ],
+          "size_mapping_unspecified": true
+        },
+        {
+          "name": "Rửa nền | Base cleansing",
+          "prices_k_ordered": [
+            300,
+            400
+          ],
+          "size_mapping_unspecified": true
+        },
+        {
+          "name": "Bóc màu | Color removal",
+          "prices_k_ordered": [
+            1000,
+            1500
+          ],
+          "size_mapping_unspecified": true
+        }
       ]
     },
     {
       "category": "Nối tóc | Hair extensions",
       "items": [
-        {"name": "Loại 1 | Type 1", "prices_k_by_length": {"40cm": 12, "50cm": 16, "60cm": 20, "70cm": 24}},
-        {"name": "VIP", "prices_k_by_length": {"40cm": 16, "50cm": 20, "60cm": 24, "70cm": 28}},
-        {"name": "Nâng nối | Extension lift", "price_k": 5},
-        {"name": "Tháo nối | Extension removal", "price_k": 2}
+        {
+          "name": "Loại 1 | Type 1",
+          "prices_k_by_length": {
+            "40cm": 12,
+            "50cm": 16,
+            "60cm": 20,
+            "70cm": 24
+          }
+        },
+        {
+          "name": "VIP",
+          "prices_k_by_length": {
+            "40cm": 16,
+            "50cm": 20,
+            "60cm": 24,
+            "70cm": 28
+          }
+        },
+        {
+          "name": "Nâng nối | Extension lift",
+          "price_k": 5
+        },
+        {
+          "name": "Tháo nối | Extension removal",
+          "price_k": 2
+        }
       ]
     },
     {
       "category": "Cắt tóc | Hair cut",
       "items": [
-        {"name": "Cắt nữ | Women's haircut", "prices_k_ordered": [150, 200], "size_mapping_unspecified": true},
-        {"name": "Cắt nam | Men's haircut", "prices_k_ordered": [70, 100], "size_mapping_unspecified": true},
-        {"name": "Cắt mái | Bangs trim", "price_k": 100}
+        {
+          "name": "Cắt nữ | Women's haircut",
+          "prices_k_ordered": [
+            150,
+            200
+          ],
+          "size_mapping_unspecified": true
+        },
+        {
+          "name": "Cắt nam | Men's haircut",
+          "prices_k_ordered": [
+            70,
+            100
+          ],
+          "size_mapping_unspecified": true
+        },
+        {
+          "name": "Cắt mái | Bangs trim",
+          "price_k": 100
+        }
       ]
     },
     {
       "category": "Uốn - Duỗi - Nhuộm | Dye - Perm - Straighten",
       "tiers": [
-        {"name": "Basic", "prices_k": {"S": 600, "M": 700, "L": 900}},
-        {"name": "Premium", "prices_k": {"S": 800, "M": 1000, "L": 1300}},
-        {"name": "VIP", "prices_k": {"S": 1000, "M": 1300, "L": 1600}}
+        {
+          "name": "Basic",
+          "prices_k": {
+            "S": 600,
+            "M": 700,
+            "L": 900
+          }
+        },
+        {
+          "name": "Premium",
+          "prices_k": {
+            "S": 800,
+            "M": 1000,
+            "L": 1300
+          }
+        },
+        {
+          "name": "VIP",
+          "prices_k": {
+            "S": 1000,
+            "M": 1300,
+            "L": 1600
+          }
+        }
       ]
     },
     {
       "category": "Phục hồi tóc | Hair treatment",
       "items": [
-        {"name": "Keratin", "prices_k": {"S": 700, "M": 900, "L": 1100}},
-        {"name": "Kerathy", "prices_k": {"S": 1500, "M": 1700, "L": 1900}},
-        {"name": "Nuber Three", "prices_k": {"S": 1300, "M": 1500, "L": 1700}}
+        {
+          "name": "Keratin",
+          "prices_k": {
+            "S": 700,
+            "M": 900,
+            "L": 1100
+          }
+        },
+        {
+          "name": "Kerathy",
+          "prices_k": {
+            "S": 1500,
+            "M": 1700,
+            "L": 1900
+          }
+        },
+        {
+          "name": "Nuber Three",
+          "prices_k": {
+            "S": 1300,
+            "M": 1500,
+            "L": 1700
+          }
+        }
       ]
     },
     {
       "category": "Dịch vụ khác | Other services",
       "items": [
-        {"name": "Nhuộm chân | Root coloring", "price_k": 450},
-        {"name": "Duỗi chân | Root straightening", "price_k": 600},
-        {"name": "Uốn mái | Bangs perm", "price_k": 200},
-        {"name": "Gội | Shampoo & wash", "price_k_range": [100, 200]},
-        {"name": "Tạo kiểu | Styling", "price_k_range": [100, 200]}
+        {
+          "name": "Nhuộm chân | Root coloring",
+          "price_k": 450
+        },
+        {
+          "name": "Duỗi chân | Root straightening",
+          "price_k": 600
+        },
+        {
+          "name": "Uốn mái | Bangs perm",
+          "price_k": 200
+        },
+        {
+          "name": "Gội | Shampoo & wash",
+          "price_k_range": [
+            100,
+            200
+          ]
+        },
+        {
+          "name": "Tạo kiểu | Styling",
+          "price_k_range": [
+            100,
+            200
+          ]
+        }
       ]
     }
   ],
@@ -89,5 +243,17 @@
     "For appointment requests, direct customers to Facebook https://www.facebook.com/anhbeerisme.12 or hotline 0397884473. Do not send the old Salonso booking URL.",
     "For customer contact, provide hotline 0397884473 and Zalo 0397884473.",
     "Never invent discounts, promotions, guarantees, or service details."
-  ]
+  ],
+  "hair_consultation_guide": {
+    "cach_tra_loi": "Khi khách nêu một vấn đề về tóc, phản hồi như tư vấn sơ bộ ở salon: nhắc lại điểm chính, giải thích ngắn vì sao chọn một hướng, rồi nêu bước tiếp theo. Dùng 2–5 câu dễ hiểu, không biến câu trả lời thành một bài giảng.",
+    "hoi_them_dung_cho": "Nếu còn thiếu dữ kiện làm thay đổi lựa chọn, hỏi 1–2 câu cụ thể: tóc đã tẩy, nhuộm đen hay uốn/duỗi gần nhất khi nào; vấn đề ở chân hay ngọn, tóc gãy/dễ rối hay chỉ xù; khách muốn kết quả gì và chấp nhận dưỡng/giữ nếp bao nhiêu. Chỉ hỏi điều liên quan; không hỏi lại điều khách đã nói.",
+    "goi_y_co_dieu_kien": [
+      "Tóc từng tẩy hoặc uốn/duỗi, hiện khô xơ hay hay gãy: phân biệt ngọn xơ/rụng gãy với chuyện rụng từ chân nếu khách mô tả chưa rõ; không chốt thêm hóa chất qua chat. Có thể gợi ý giảm nhiệt, xả phần thân-ngọn và để thợ xem nền hoặc thử lọn nhỏ tại tiệm trước khi chọn dịch vụ. Không hứa phục hồi hoàn toàn.",
+      "Nhuộm tối/đen hoặc nền tóc loang màu, muốn lên tông sáng/khói: hỏi lịch sử màu và mục tiêu; giải thích nền cũ khác chân mới nên có thể lên màu không đều. Nêu lựa chọn ít can thiệp như tông gần nền nếu phù hợp; không hứa nâng được bao nhiêu tông hay phải tẩy mấy lần.",
+      "Tóc xù, thiếu nếp hoặc dễ rối: hỏi tóc vốn gợn/xoăn hay mới xù sau hóa chất, và khách muốn giữ gợn hay suôn hơn. Gợi ý một lựa chọn tạo kiểu/cắt hoặc chăm sóc nhẹ trước; chỉ bàn uốn/duỗi khi nền tóc đã được kiểm tra nếu có dấu hiệu yếu.",
+      "Tóc sợi mảnh hoặc nhanh xẹp: hỏi khách muốn bồng phần chân hay thêm độ dày nhìn ở ngọn. Có thể gợi ý kiểu cắt ít tỉa phần ngọn và tạo phồng nhẹ ở chân nếu hợp; không mặc định khách cần uốn hoặc nối.",
+      "Nếu da đầu rát, đỏ, có vết thương hoặc khách nói rụng bất thường: không đoán bệnh, không chỉ thuốc hay mẹo hóa chất. Khuyên hoãn dịch vụ nếu đang kích ứng và đề nghị gặp chuyên gia y tế nếu triệu chứng kéo dài hoặc nghiêm trọng."
+    ],
+    "gioi_han": "Không tự bịa mức giá, ưu đãi, hoạt chất, công thức pha, thời gian ủ, cam kết giữ màu hoặc mức độ hư tổn. Chỉ báo giá theo dịch vụ có sẵn và giữ đúng quy ước size S/M/L của HIKARI. Khi cần xem tóc, giải thích điều cụ thể thợ phải kiểm tra thay vì trả lời chung chung."
+  }
 }
