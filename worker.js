@@ -1,4 +1,5 @@
 const KNOWLEDGE_URL = "https://raw.githubusercontent.com/minh0909xdx-star/beerhair/main/hikari-knowledge.json";
+
 const SYSTEM_PROMPT = `Bạn là trợ lý tư vấn cơ bản của HIKARI HAIR STUDIO tại TP.HCM.
 Trả lời bằng tiếng Việt tự nhiên, thân thiện, ngắn gọn như nhân viên salon.
 Chỉ tư vấn sơ bộ về dịch vụ tóc, quy trình ở mức phổ thông và dữ liệu trong bảng giá được cung cấp.
@@ -16,45 +17,76 @@ export default {
  async fetch(request, env) {
   const origin = request.headers.get("Origin") || "";
   const allowed = (env.ALLOWED_ORIGIN || "*").split(",").map(x => x.trim());
-  const corsOrigin = allowed.includes("*") || allowed.includes(origin) ? (allowed.includes("*") ? "*" : origin) : "null";
+  const corsOrigin = allowed.includes("*") ? "*" : (allowed.includes(origin) ? origin : "null");
   const headers = {
    "Access-Control-Allow-Origin": corsOrigin,
    "Access-Control-Allow-Methods": "POST, OPTIONS",
    "Access-Control-Allow-Headers": "Content-Type",
    "Vary": "Origin"
   };
-  if (request.method === "OPTIONS") return new Response(null, {headers});
-  if (request.method !== "POST") return Response.json({error:"Method not allowed"}, {status:405,headers});
-  if (corsOrigin === "null") return Response.json({error:"Origin not allowed"}, {status:403,headers});
+
+  if (request.method === "OPTIONS") return new Response(null, { headers });
+  if (request.method !== "POST") return Response.json({ error: "Method not allowed" }, { status: 405, headers });
+  if (corsOrigin === "null") return Response.json({ error: "Origin not allowed" }, { status: 403, headers });
+
   try {
    const body = await request.json();
-   const message = String(body.message || "").trim().slice(0,1500);
+   const message = String(body.message || "").trim().slice(0, 1500);
    const history = Array.isArray(body.history) ? body.history.slice(-8).map(m => ({
     role: m.role === "assistant" ? "assistant" : "user",
-    content: String(m.content || "").slice(0,1200)
+    content: String(m.content || "").slice(0, 1200)
    })) : [];
-   if (!message) return Response.json({error:"Tin nhắn trống"}, {status:400,headers});
-   if (!env.OPENAI_API_KEY) return Response.json({error:"Server chưa cấu hình API key"}, {status:503,headers});
-   const knowledgeResponse = await fetch(KNOWLEDGE_URL, {cf:{cacheTtl:300}});
-   if (!knowledgeResponse.ok) throw new Error("Không tải được dữ liệu Hikari");
+
+   if (!message) return Response.json({ error: "Tin nhắn trống" }, { status: 400, headers });
+   if (!env.OPENAI_API_KEY) throw new Error("OPENAI_API_KEY is not configured");
+
+   const knowledgeResponse = await fetch(KNOWLEDGE_URL);
+   if (!knowledgeResponse.ok) {
+    throw new Error("Knowledge file fetch failed: HTTP " + knowledgeResponse.status);
+   }
    const knowledge = await knowledgeResponse.text();
+
    const input = [
-    {role:"system",content:SYSTEM_PROMPT + "\n\nDỮ LIỆU HIKARI:\n" + knowledge},
+    { role: "system", content: SYSTEM_PROMPT + "\n\nDỮ LIỆU HIKARI:\n" + knowledge },
     ...history,
-    {role:"user",content:message}
+    { role: "user", content: message }
    ];
+
    const ai = await fetch("https://api.openai.com/v1/responses", {
-    method:"POST",
-    headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY,"Content-Type":"application/json"},
-    body:JSON.stringify({model:env.OPENAI_MODEL || "gpt-4.1-mini",input,max_output_tokens:350})
+    method: "POST",
+    headers: {
+     "Authorization": "Bearer " + env.OPENAI_API_KEY,
+     "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+     model: env.OPENAI_MODEL || "gpt-4.1-mini",
+     input,
+     max_output_tokens: 350
+    })
    });
+
    const data = await ai.json();
-   if (!ai.ok) throw new Error(data.error?.message || "OpenAI request failed");
-   const answer = (data.output || []).flatMap(item => item.content || []).filter(part => part.type === "output_text").map(part => part.text).join("\n").trim();
-   if (!answer) throw new Error("AI chưa tạo được câu trả lời");
-   return Response.json({reply:answer}, {headers});
+   if (!ai.ok) {
+    const detail = data?.error?.message || ("OpenAI HTTP " + ai.status);
+    console.error("HIKARI_OPENAI_ERROR:", ai.status, detail);
+    throw new Error("OpenAI request failed: " + detail);
+   }
+
+   const answer = (data.output || [])
+    .flatMap(item => item.content || [])
+    .filter(part => part.type === "output_text")
+    .map(part => part.text)
+    .join("\n")
+    .trim();
+
+   if (!answer) throw new Error("OpenAI returned an empty answer");
+
+   return Response.json({ reply: answer }, { headers });
   } catch (error) {
-   return Response.json({error:"Hệ thống đang bận. Bạn vui lòng liên hệ Hikari qua Zalo 0356788663 nhé."},{status:500,headers});
+   console.error("HIKARI_WORKER_ERROR:", error?.stack || error?.message || String(error));
+   return Response.json({
+    error: "Mình chưa kết nối được lúc này. Bạn liên hệ nhân viên Hikari qua Zalo 0356788663 nhé."
+   }, { status: 500, headers });
   }
  }
 };
