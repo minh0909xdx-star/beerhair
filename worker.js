@@ -38,7 +38,7 @@ export default {
    })) : [];
 
    if (!message) return Response.json({ error: "Tin nhắn trống" }, { status: 400, headers });
-   if (!env.OPENAI_API_KEY) throw new Error("OPENAI_API_KEY is not configured");
+   if (!env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not configured");
 
    const knowledgeResponse = await fetch(KNOWLEDGE_URL);
    if (!knowledgeResponse.ok) {
@@ -46,40 +46,49 @@ export default {
    }
    const knowledge = await knowledgeResponse.text();
 
-   const input = [
-    { role: "system", content: SYSTEM_PROMPT + "\n\nDỮ LIỆU HIKARI:\n" + knowledge },
-    ...history,
-    { role: "user", content: message }
+   const contents = [
+    ...history.map(m => ({
+     role: m.role === "assistant" ? "model" : "user",
+     parts: [{ text: m.content }]
+    })),
+    { role: "user", parts: [{ text: message }] }
    ];
 
-   const ai = await fetch("https://api.openai.com/v1/responses", {
-    method: "POST",
-    headers: {
-     "Authorization": "Bearer " + env.OPENAI_API_KEY,
-     "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-     model: env.OPENAI_MODEL || "gpt-4.1-mini",
-     input,
-     max_output_tokens: 350
-    })
-   });
+   const model = env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+   const ai = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
+    {
+     method: "POST",
+     headers: {
+      "x-goog-api-key": env.GEMINI_API_KEY,
+      "Content-Type": "application/json"
+     },
+     body: JSON.stringify({
+      systemInstruction: {
+       parts: [{ text: SYSTEM_PROMPT + "\n\nDỮ LIỆU HIKARI:\n" + knowledge }]
+      },
+      contents,
+      generationConfig: {
+       maxOutputTokens: 350,
+       temperature: 0.5
+      }
+     })
+    }
+   );
 
    const data = await ai.json();
    if (!ai.ok) {
-    const detail = data?.error?.message || ("OpenAI HTTP " + ai.status);
-    console.error("HIKARI_OPENAI_ERROR:", ai.status, detail);
-    throw new Error("OpenAI request failed: " + detail);
+    const detail = data?.error?.message || ("Gemini HTTP " + ai.status);
+    console.error("HIKARI_GEMINI_ERROR:", ai.status, detail);
+    throw new Error("Gemini request failed: " + detail);
    }
 
-   const answer = (data.output || [])
-    .flatMap(item => item.content || [])
-    .filter(part => part.type === "output_text")
-    .map(part => part.text)
+   const answer = (data.candidates?.[0]?.content?.parts || [])
+    .map(part => part.text || "")
     .join("\n")
     .trim();
 
-   if (!answer) throw new Error("OpenAI returned an empty answer");
+   if (!answer) throw new Error("Gemini returned an empty answer");
 
    return Response.json({ reply: answer }, { headers });
   } catch (error) {
