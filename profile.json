@@ -1,0 +1,60 @@
+{
+  "brand": "AnhbeerDesign",
+  "designer": "Anh Beer",
+  "tagline": "HAIR · STYLE · PERSONAL TOUCH",
+  "heroIntro": "A personal approach to hair, style and identity. Designed by Anh Beer.",
+  "aboutTitle": "Chào, mình là Anh Beer.",
+  "aboutParagraph1": "AnhbeerDesign là portfolio cá nhân của Anh Beer — nơi lưu giữ những kiểu tóc, màu sắc và dấu ấn sáng tạo trong từng lần làm tóc.",
+  "aboutParagraph2": "Mỗi thiết kế bắt đầu từ việc lắng nghe cá tính, chất tóc và mong muốn riêng của từng khách hàng. Không chạy theo một khuôn mẫu — cùng nhau tìm ra phiên bản phù hợp nhất với bạn.",
+  "address": "15 Tân Quý, Tân Phú, TP. Hồ Chí Minh",
+  "zalo": "https://zalo.me/0397884473",
+  "facebook": "https://www.facebook.com/anhbeerisme.12",
+  "phone": "0397 888 473",
+  "portfolio": [
+    {
+      "title": "Picante",
+      "description": "Warm red-brown · Màu tóc ấm nổi bật",
+      "image": "assets/images/portfolio-01.jpg"
+    },
+    {
+      "title": "Layer Cut",
+      "description": "Layer mềm · Tạo độ bay và chuyển động",
+      "image": "assets/images/portfolio-02.jpg"
+    },
+    {
+      "title": "Sugar Almond",
+      "description": "Almond brown · Nâu hạnh nhân dịu nhẹ",
+      "image": "assets/images/portfolio-03.jpg"
+    },
+    {
+      "title": "Wave Layer",
+      "description": "Layer uốn sóng · Bồng bềnh tự nhiên",
+      "image": "assets/images/portfolio-04.jpg"
+    },
+    {
+      "title": "Dark Olive",
+      "description": "Olive brown · Nâu olive trầm",
+      "image": "assets/images/portfolio-05.jpg"
+    },
+    {
+      "title": "Winery",
+      "description": "Wine red · Đỏ rượu vang",
+      "image": "assets/images/portfolio-06.jpg"
+    },
+    {
+      "title": "Amber Brown",
+      "description": "Amber brown · Nâu hổ phách",
+      "image": "assets/images/portfolio-07.jpg"
+    },
+    {
+      "title": "Lemonade",
+      "description": "Light blonde · Tông vàng sáng",
+      "image": "assets/images/portfolio-08.jpg"
+    },
+    {
+      "title": "More Hair Stories",
+      "description": "Những kiểu tóc và màu sắc đang chờ bạn khám phá",
+      "image": "assets/images/portfolio-09.jpg"
+    }
+  ]
+}
