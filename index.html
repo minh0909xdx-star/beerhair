@@ -101,3 +101,62 @@ function setMusicPaused(){musicPlaying=false;toggle.innerHTML='♫ <span>Play mu
 openCover.addEventListener('click',()=>{cover.classList.add('is-opening');sendYouTubeCommand('playVideo');setMusicPlaying();setTimeout(()=>cover.remove(),1250)});
 toggle.addEventListener('click',()=>{if(musicPlaying){sendYouTubeCommand('pauseVideo');setMusicPaused()}else{sendYouTubeCommand('playVideo');setMusicPlaying()}});
 </script></body></html>
+<style>
+
+/* Responsive proportion fix — mobile and small screens */
+@media (max-width: 760px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .wrap { width: min(100% - 32px, 560px); }
+  .hero { min-height: 560px; padding: 28px 0; }
+  .hero:before { inset: 14px; }
+  .hero:after { inset: 23px; }
+  .hero-inner { width: 100%; max-width: 560px; padding: 54px 34px; }
+  .hero h1 {
+    font-size: clamp(32px, 9vw, 54px);
+    letter-spacing: .035em;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+    margin: 20px 0 8px;
+  }
+  .hero .sub {
+    max-width: 100%;
+    font-size: clamp(8px, 2.3vw, 10px);
+    letter-spacing: .22em;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+  .hero p { max-width: 330px; font-size: 16px; line-height: 1.55; }
+  .actions { gap: 9px; }
+  .actions .btn, .contact-links .btn { padding: 12px 14px; font-size: 9px; letter-spacing: .1em; }
+  .head { padding-inline: 8px; }
+  .head h2, .about h2, .booking h2 { overflow-wrap: break-word; }
+  .about { gap: 24px; }
+  .about-art { min-height: 300px; }
+  .about-art:after { inset: 12px; }
+  .about p, .booking p { overflow-wrap: anywhere; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .look { min-width: 0; }
+  .look img { width: 100%; }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service { min-width: 0; padding: 19px 14px; }
+  .booking-grid { gap: 30px; }
+  .address { min-width: 0; overflow-wrap: anywhere; }
+  .address .btn { max-width: 100%; }
+  .footer .wrap { align-items: flex-start; }
+}
+@media (max-width: 390px) {
+  .wrap { width: calc(100% - 28px); }
+  .hero-inner { padding-inline: 30px; }
+  .hero h1 { font-size: clamp(29px, 8.4vw, 36px); letter-spacing: .015em; }
+  .hero .sub { letter-spacing: .16em; }
+  .hero:before { inset: 11px; }
+  .hero:after { inset: 18px; }
+  .section { padding: 54px 0; }
+  .grid { gap: 8px; }
+  .look h3 { font-size: 16px; }
+  .look p { font-size: 10px; line-height: 1.45; }
+  .service { padding: 16px 12px; }
+  .service h3 { font-size: 19px; }
+}
+
+</style>
