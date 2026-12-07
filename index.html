@@ -232,7 +232,7 @@ a.btn.dark.booking-cta{color:#211b16;font-weight:700}
 </section>
 <section class="section services" id="services"><div class="wrap"><div class="head"><div class="eyebrow">Personal hair services</div><h2>Dịch vụ làm tóc</h2><p>Trao đổi trước về tình trạng tóc, mong muốn và ngân sách để Beer tư vấn phù hợp.</p></div><div class="service-grid"><article class="service"><b>01</b><h3>Cắt & tạo kiểu</h3><p>Layer, form tóc, mái và tạo kiểu theo gương mặt.</p></article><article class="service"><b>02</b><h3>Nhuộm màu</h3><p>Màu tự nhiên, màu thời trang và tư vấn tông màu.</p></article><article class="service"><b>03</b><h3>Uốn & duỗi</h3><p>Tạo độ phồng, sóng và độ suôn phù hợp chất tóc.</p></article><article class="service"><b>04</b><h3>Chăm sóc tóc</h3><p>Phục hồi và hướng dẫn chăm sóc tại nhà.</p></article></div></div></section>
 <section class="section booking" id="booking"><div class="wrap booking-grid"><div><div class="eyebrow">Your appointment starts here</div><h2>Đặt một cuộc hẹn<br>với Anh Beer.</h2><p>Gửi tin nhắn qua Facebook hoặc Zalo để trao đổi kiểu tóc, dịch vụ và thời gian bạn muốn đặt. Beer sẽ phản hồi và xác nhận lịch trực tiếp.</p><div class="contact-links"><a class="btn dark" href="https://zalo.me/0397884473" target="_blank" rel="noopener">Đặt lịch qua Zalo</a><a class="btn" href="https://www.facebook.com/anhbeerisme.12" target="_blank" rel="noopener">Facebook</a></div></div><div class="address"><div class="eyebrow">Find me</div><h3 class="serif" style="font-size:30px">AnhbeerDesign</h3><p>Địa chỉ làm tóc:<br>15 Tân Quý, Tân Phú, TP. Hồ Chí Minh</p><p>Zalo: <a href="https://zalo.me/0397884473">0397 888 473</a></p><p>Facebook: <a href="https://www.facebook.com/anhbeerisme.12">fb.com/anhbeerisme.12</a></p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=15+T%C3%A2n+Qu%C3%BD%2C+T%C3%A2n+Ph%C3%BA%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+Vi%E1%BB%87t+Nam" target="_blank" rel="noopener">Mở bản đồ</a></div></div></section>
-<section class="sound-control" aria-label="Nhạc nền"><audio id="welcomeVoice" preload="none" src="./assets/audio/welcome-vi-soft.mp3" hidden></audio><audio id="bgMusic" preload="none" loop data-src="./assets/audio/tokyo-after-hours.mp3"></audio><button id="musicToggle" title="Tokyo after hours" type="button" aria-pressed="false">♫ <span>Bật nhạc</span></button></section></main><footer class="footer"><div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>© ANHBEERDESIGN · HAIR BY ANH BEER</span><span>Hair by Anh Beer · Made with care</span></div></footer><a class="btn dark sticky booking-cta" href="#booking">Book with Beer</a>
+<section class="sound-control" aria-label="Nhạc nền"><audio id="bgMusic" preload="none" loop data-src="./assets/audio/tokyo-after-hours.mp3"></audio><button id="musicToggle" title="Tokyo after hours" type="button" aria-pressed="false">♫ <span>Bật nhạc</span></button></section></main><footer class="footer"><div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>© ANHBEERDESIGN · HAIR BY ANH BEER</span><span>Hair by Anh Beer · Made with care</span></div></footer><a class="btn dark sticky booking-cta" href="#booking">Book with Beer</a>
 
 <!-- Profile editor: open with ?edit=1 -->
 <style>
@@ -279,8 +279,6 @@ a.btn.dark.booking-cta{color:#211b16;font-weight:700}
 </script>
 <script>
 const music=document.getElementById('bgMusic'),toggle=document.getElementById('musicToggle');
-const welcomeVoice=document.getElementById('welcomeVoice');
-function pauseWelcome(){if(!welcomeVoice.paused)welcomeVoice.pause();}
 const cover=document.getElementById('introCover'),openCover=document.getElementById('openCover');
 function updateMusicButton(){
  const playing=!music.paused;
@@ -288,7 +286,6 @@ function updateMusicButton(){
  toggle.setAttribute('aria-pressed',String(playing));
 }
 function playFromTap(){
- pauseWelcome();
  if(!music.getAttribute('src'))music.src=music.dataset.src;
  music.volume=.42;
  music.play().catch(error=>{
@@ -306,7 +303,6 @@ music.addEventListener('error',()=>{
 });
 openCover.addEventListener('click',()=>{
  cover.classList.add('is-opening');
- welcomeVoice.play().catch(()=>{});
  setTimeout(()=>cover.remove(),1250);
 },{once:true});
 toggle.addEventListener('click',()=>{
@@ -347,7 +343,6 @@ toggle.addEventListener('click',()=>{
    card.querySelector('.feedback-media').append(video);
    play.hidden=true;
    close.hidden=false;
-   if(typeof pauseWelcome==='function') pauseWelcome();
    if(typeof pauseFromTap==='function') pauseFromTap();
    video.play().catch(error=>{
     if(video.isConnected&&error.name==='NotAllowedError')status.textContent='Bấm ▶ trong khung video để phát.';
