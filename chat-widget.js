@@ -9,6 +9,7 @@
  document.body.append(launcher,panel);
  const messages=panel.querySelector('.bc-messages'),form=panel.querySelector('form'),input=panel.querySelector('input');
  const history=[];
+ const booking=window.BeerhairChatBooking?.attach({panel,messages,composer:form,add:(...args)=>add(...args)});
  function getSizeReply(value){
   const raw=value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const q=raw.replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
@@ -40,7 +41,9 @@
  launcher.addEventListener('click',()=>panel.classList.contains('is-open')?close():open());
  panel.querySelector('.bc-close').addEventListener('click',close);
  async function send(text){
-  const value=(text||'').trim();if(!value)return;add(value,'user');input.value='';
+  const value=(text||'').trim();if(!value)return;
+  if(await booking?.maybeStart(value)){if(input.value.trim()===value)input.value='';return;}
+  add(value,'user');input.value='';
   history.push({role:'user',content:value});
   const sizeReply=getSizeReply(value);
   if(sizeReply){add(sizeReply);history.push({role:'assistant',content:sizeReply});return;}
