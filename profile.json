@@ -12,49 +12,74 @@
   "phone": "0397 888 473",
   "portfolio": [
     {
-      "title": "Picante",
-      "description": "Warm red-brown · Màu tóc ấm nổi bật",
-      "image": "assets/images/portfolio-01.jpg"
+      "title": "Hair Story 01",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "00.png"
     },
     {
-      "title": "Layer Cut",
-      "description": "Layer mềm · Tạo độ bay và chuyển động",
-      "image": "assets/images/portfolio-02.jpg"
+      "title": "Hair Story 02",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "010101.png"
     },
     {
-      "title": "Sugar Almond",
-      "description": "Almond brown · Nâu hạnh nhân dịu nhẹ",
-      "image": "assets/images/portfolio-03.jpg"
+      "title": "Hair Story 03",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "01823.png"
     },
     {
-      "title": "Wave Layer",
-      "description": "Layer uốn sóng · Bồng bềnh tự nhiên",
-      "image": "assets/images/portfolio-04.jpg"
+      "title": "Hair Story 04",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "02002.png"
     },
     {
-      "title": "Dark Olive",
-      "description": "Olive brown · Nâu olive trầm",
-      "image": "assets/images/portfolio-05.jpg"
+      "title": "Hair Story 05",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "03.png"
     },
     {
-      "title": "Winery",
-      "description": "Wine red · Đỏ rượu vang",
-      "image": "assets/images/portfolio-06.jpg"
+      "title": "Hair Story 06",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "10.png"
     },
     {
-      "title": "Amber Brown",
-      "description": "Amber brown · Nâu hổ phách",
-      "image": "assets/images/portfolio-07.jpg"
+      "title": "Hair Story 07",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "12.png"
     },
     {
-      "title": "Lemonade",
-      "description": "Light blonde · Tông vàng sáng",
-      "image": "assets/images/portfolio-08.jpg"
+      "title": "Hair Story 08",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "1791785428865_646573730287334703_3245306802778235103_881914de9911e50b60b7c2595ee899fc.jpg"
     },
     {
-      "title": "More Hair Stories",
-      "description": "Những kiểu tóc và màu sắc đang chờ bạn khám phá",
-      "image": "assets/images/portfolio-09.jpg"
+      "title": "Hair Story 09",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "1791785974786_3641479362213150559_3641479362213150559_004f467f921b0d392cc0f22fb9dd520f.jpg"
+    },
+    {
+      "title": "Hair Story 10",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "1791785974798_3641479362213150559_3641479362213150559_9548333966ab71822401f31e903c7df4.jpg"
+    },
+    {
+      "title": "Hair Story 11",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "4656.png"
+    },
+    {
+      "title": "Hair Story 12",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "54646.png"
+    },
+    {
+      "title": "Hair Story 13",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "60.png"
+    },
+    {
+      "title": "Hair Story 14",
+      "description": "Hair design · AnhbeerDesign",
+      "image": "65465.png"
     }
   ]
 }
