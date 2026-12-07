@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://minh0909xdx-star.github.io/beerhair/sitemap.xml
