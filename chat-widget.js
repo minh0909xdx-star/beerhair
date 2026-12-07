@@ -27,5 +27,15 @@
   }catch(e){pending.remove();add('Mình chưa kết nối được lúc này. Bạn liên hệ nhân viên Hikari qua Zalo 0356788663 nhé.');}
  }
  form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
- panel.querySelectorAll('.bc-quick button').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
+ panel.querySelectorAll('.bc-quick button').forEach(b=>b.addEventListener('click',()=>{
+  if(b.textContent.trim()==='Gặp nhân viên'){
+   add('Bạn muốn liên hệ Hikari qua kênh nào?','bot');
+   const choices=document.createElement('div');choices.className='bc-contact-choices';
+   const fb=document.createElement('a');fb.href='https://www.facebook.com/anhbeerisme.12';fb.target='_blank';fb.rel='noopener noreferrer';fb.textContent='Facebook';
+   const zalo=document.createElement('a');zalo.href='https://zalo.me/0356788663';zalo.target='_blank';zalo.rel='noopener noreferrer';zalo.textContent='Zalo';
+   choices.append(fb,zalo);messages.append(choices);messages.scrollTop=messages.scrollHeight;
+   return;
+  }
+  send(b.textContent);
+ }));
 })();
