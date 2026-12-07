@@ -46,6 +46,50 @@
 <section class="section services" id="services"><div class="wrap"><div class="head"><div class="eyebrow">Personal hair services</div><h2>Dịch vụ làm tóc</h2><p>Trao đổi trước về tình trạng tóc, mong muốn và ngân sách để Beer tư vấn phù hợp.</p></div><div class="service-grid"><article class="service"><b>01</b><h3>Cắt & tạo kiểu</h3><p>Layer, form tóc, mái và tạo kiểu theo gương mặt.</p></article><article class="service"><b>02</b><h3>Nhuộm màu</h3><p>Màu tự nhiên, màu thời trang và tư vấn tông màu.</p></article><article class="service"><b>03</b><h3>Uốn & duỗi</h3><p>Tạo độ phồng, sóng và độ suôn phù hợp chất tóc.</p></article><article class="service"><b>04</b><h3>Chăm sóc tóc</h3><p>Phục hồi và hướng dẫn chăm sóc tại nhà.</p></article></div></div></section>
 <section class="section booking" id="booking"><div class="wrap booking-grid"><div><div class="eyebrow">Your appointment starts here</div><h2>Đặt một cuộc hẹn<br>với Anh Beer.</h2><p>Gửi tin nhắn qua Facebook hoặc Zalo để trao đổi kiểu tóc, dịch vụ và thời gian bạn muốn đặt. Beer sẽ phản hồi và xác nhận lịch trực tiếp.</p><div class="contact-links"><a class="btn dark" href="https://zalo.me/0397884473" target="_blank" rel="noopener">Đặt lịch qua Zalo</a><a class="btn" href="https://www.facebook.com/anhbeerisme.12" target="_blank" rel="noopener">Facebook</a></div></div><div class="address"><div class="eyebrow">Find me</div><h3 class="serif" style="font-size:30px">AnhbeerDesign</h3><p>Địa chỉ làm tóc:<br>15 Tân Quý, Tân Phú, TP. Hồ Chí Minh</p><p>Zalo: <a href="https://zalo.me/0397884473">0397 888 473</a></p><p>Facebook: <a href="https://www.facebook.com/anhbeerisme.12">fb.com/anhbeerisme.12</a></p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=15+T%C3%A2n+Qu%C3%BD%2C+T%C3%A2n+Ph%C3%BA%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+Vi%E1%BB%87t+Nam" target="_blank" rel="noopener">Mở bản đồ</a></div></div></section>
 <section class="sound-control" aria-label="Nhạc nền"><iframe id="bgMusic" title="Nhạc nền AnhbeerDesign" width="200" height="200" src="https://www.youtube-nocookie.com/embed/s2iHM716Zaw?enablejsapi=1&controls=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="position:fixed;right:14px;bottom:14px;width:200px;height:200px;z-index:12;border:1px solid #b99a7a;border-radius:10px;background:#111" loading="lazy"></iframe><button id="musicToggle" type="button" aria-pressed="false">♫ <span>Play Beethoven</span></button></section></main><footer class="footer"><div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>© ANHBEERDESIGN · HAIR BY ANH BEER</span><span>Hair by Anh Beer · Made with care</span></div></footer><a class="btn dark sticky" href="#booking">Book with Beer</a>
+
+<!-- Profile editor: open with ?edit=1 -->
+<style>
+#profileEditor{display:none;position:fixed;inset:0;z-index:50;background:#080808f2;color:#f4eee7;overflow:auto;padding:24px}
+#profileEditor .panel{max-width:760px;margin:30px auto;background:#1b1b1b;border:1px solid #806b58;padding:24px}
+#profileEditor label{display:block;font-size:12px;color:#c7ad95;margin:14px 0 5px}
+#profileEditor input,#profileEditor textarea{width:100%;padding:11px;background:#111;color:#fff;border:1px solid #51463d;font:14px Arial}
+#profileEditor textarea{min-height:75px}#profileEditor button{padding:12px 16px;margin:14px 8px 0 0;background:#b48a68;color:#111;border:0;cursor:pointer}
+#editProfileLink{position:fixed;right:16px;bottom:72px;z-index:8;background:#29231f;border:1px solid #806b58;padding:9px 13px;font-size:10px;color:#eee}
+</style>
+<a id="editProfileLink" href="?edit=1" style="display:none">✎ Chỉnh sửa hồ sơ</a>
+<div id="profileEditor"><div class="panel"><div class="eyebrow">ANHBEERDESIGN · PROFILE EDITOR</div><h2 class="serif">Chỉnh sửa hồ sơ</h2><p style="color:#c8b9aa;font-size:13px">Sửa thông tin bên dưới, xem trước ngay trên máy này, rồi tải profile.json và thay file cũ trong GitHub để cập nhật cho mọi người.</p>
+<div id="profileFields"></div><button id="savePreview">Lưu xem trước trên máy này</button><button id="downloadProfile">Tải profile.json để xuất bản</button><button id="closeEditor">Đóng</button></div></div>
+<script>
+(async function(){
+ const defaults=await fetch('profile.json').then(r=>r.json()).catch(()=>null); if(!defaults)return;
+ const fields=[['brand','Tên thương hiệu'],['designer','Tên nhà thiết kế'],['tagline','Dòng giới thiệu ngắn'],['heroIntro','Giới thiệu trang đầu'],['aboutTitle','Tiêu đề giới thiệu'],['aboutParagraph1','Đoạn giới thiệu 1'],['aboutParagraph2','Đoạn giới thiệu 2'],['address','Địa chỉ'],['phone','Số điện thoại'],['zalo','Link Zalo'],['facebook','Link Facebook']];
+ let data={...defaults,...JSON.parse(localStorage.getItem('anhbeer-profile')||'{}')};
+ function apply(d){
+  const txt=(s)=>document.createTextNode(s);
+  document.querySelector('.logo').childNodes[0].textContent=d.brand;
+  document.querySelector('.hero h1').textContent=d.brand;
+  document.querySelector('.hero .sub').textContent=d.tagline;
+  document.querySelector('.hero p').textContent=d.heroIntro;
+  document.querySelector('.about h2').textContent=d.aboutTitle;
+  const ps=document.querySelectorAll('.about p'); if(ps[0])ps[0].textContent=d.aboutParagraph1;if(ps[1])ps[1].textContent=d.aboutParagraph2;
+  document.querySelector('.address h3').textContent=d.brand;
+  const addr=document.querySelector('.address p'); if(addr)addr.innerHTML='Địa chỉ làm tóc:<br>'+d.address;
+  const phoneLink=document.querySelector('.address p a'); if(phoneLink){phoneLink.textContent=d.phone;phoneLink.href='tel:'+d.phone.replace(/\\D/g,'')}
+  const z=document.querySelector('a[href^="https://zalo.me/"]');if(z)z.href=d.zalo;
+  const fb=document.querySelector('a[href^="https://www.facebook.com/"]');if(fb)fb.href=d.facebook;
+  const cards=document.querySelectorAll('.look');d.portfolio.forEach((item,i)=>{if(cards[i]){cards[i].querySelector('h3').textContent=item.title;cards[i].querySelector('p').textContent=item.description;cards[i].querySelector('img').src=item.image}});
+ }
+ apply(data);
+ if(new URLSearchParams(location.search).get('edit')==='1'){
+  const editor=document.getElementById('profileEditor'),link=document.getElementById('editProfileLink');editor.style.display='block';link.style.display='block';
+  const host=document.getElementById('profileFields');
+  fields.forEach(([key,label])=>{const l=document.createElement('label');l.textContent=label;host.appendChild(l);const el=(key.includes('Paragraph')||key==='heroIntro')?document.createElement('textarea'):document.createElement('input');el.value=data[key]||'';el.dataset.key=key;host.appendChild(el)});
+  document.getElementById('savePreview').onclick=()=>{document.querySelectorAll('#profileFields [data-key]').forEach(el=>data[el.dataset.key]=el.value);localStorage.setItem('anhbeer-profile',JSON.stringify(data));apply(data);alert('Đã lưu xem trước trên trình duyệt này.')};
+  document.getElementById('downloadProfile').onclick=()=>{document.querySelectorAll('#profileFields [data-key]').forEach(el=>data[el.dataset.key]=el.value);const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='profile.json';a.click();URL.revokeObjectURL(a.href)};
+  document.getElementById('closeEditor').onclick=()=>{editor.style.display='none';history.replaceState({},'',location.pathname)};
+ }
+})();
+</script>
 <script>
 const music=document.getElementById('bgMusic'),toggle=document.getElementById('musicToggle');
 const cover=document.getElementById('introCover'),openCover=document.getElementById('openCover');
