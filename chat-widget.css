@@ -1,0 +1,18 @@
+/* Hikari-style live chat widget for AnhbeerDesign */
+#beer-chat-launcher{position:fixed;right:20px;bottom:82px;z-index:1000;border:0;border-radius:999px;background:#b48a68;color:#17110d;padding:13px 18px;box-shadow:0 8px 28px #0008;font:600 13px Arial;cursor:pointer}
+#beer-chat-launcher span{margin-left:7px}
+#beer-chat-panel{position:fixed;right:20px;bottom:140px;z-index:1001;width:min(370px,calc(100vw - 28px));height:min(560px,calc(100dvh - 175px));display:none;flex-direction:column;background:#171513;color:#f1eee9;border:1px solid #8e7159;border-radius:18px;box-shadow:0 18px 65px #000b;overflow:hidden;font:14px/1.5 Arial,sans-serif}
+#beer-chat-panel.is-open{display:flex}
+.bc-head{display:flex;align-items:center;gap:11px;padding:15px;background:#211d19;border-bottom:1px solid #493b30}
+.bc-avatar{width:39px;height:39px;display:grid;place-items:center;border:1px solid #b48a68;border-radius:50%;font:20px Georgia;color:#d7b99c}
+.bc-head strong{display:block;font:17px Georgia;letter-spacing:.04em}.bc-status{font-size:11px;color:#bca58e}.bc-close{margin-left:auto;background:none;border:0;color:#eee;font-size:24px;cursor:pointer}
+.bc-messages{flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:11px}
+.bc-msg{max-width:88%;padding:10px 12px;border-radius:13px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bc-msg.bot{align-self:flex-start;background:#29231f;border:1px solid #493b30}.bc-msg.user{align-self:flex-end;background:#b48a68;color:#17110d}
+.bc-quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 13px 11px}
+.bc-quick button{border:1px solid #80664f;background:transparent;color:#e7d4c2;border-radius:20px;padding:7px 10px;font-size:11px;cursor:pointer}
+.bc-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #493b30;background:#211d19}
+.bc-compose input{flex:1;min-width:0;background:#111;color:#fff;border:1px solid #514238;border-radius:22px;padding:11px 13px;outline:none}
+.bc-compose button{border:0;border-radius:50%;width:40px;height:40px;background:#b48a68;color:#17110d;font-size:17px;cursor:pointer}
+.bc-foot{padding:0 13px 10px;background:#211d19;color:#a99b8e;font-size:10px;text-align:center}
+@media(max-width:480px){#beer-chat-launcher{right:14px;bottom:76px}#beer-chat-panel{right:10px;bottom:132px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 155px))}}
