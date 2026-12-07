@@ -142,6 +142,7 @@
       return;
      }
      const id=body.id;
+     if(typeof body.pushTicket==='string'&&/^(review|booking)\.[a-f0-9-]{36}\.\d{10}\.[A-Za-z0-9_-]{43}$/.test(body.pushTicket))void fetch('https://hikari-hair-studio-2.vercel.app/api/beerhair-push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticket:body.pushTicket}),credentials:'omit',keepalive:true}).catch(()=>{});
      const when=record.day.split('-').reverse().join('/')+' lúc '+record.time;
      record=null;unlock();
      add('Beerhair đã nhận lịch của bạn vào '+when+'. Mã lịch: '+id+'. Nếu cần điều chỉnh, liên hệ tiệm qua Zalo hoặc hotline nhé.','bot');
