@@ -1,21 +1,30 @@
-/* Front-end scaffold. Connect a secured backend before enabling AI/live agent. */
+/* Hikari AI chat widget. API URL is configured after deploying the Worker. */
 (()=> {
+ const API_URL = window.HIKARI_CHAT_API_URL || "";
  const launcher=document.createElement('button');
  launcher.id='beer-chat-launcher';launcher.type='button';launcher.setAttribute('aria-expanded','false');
  launcher.innerHTML='✦ <span>Chat với Hikari</span>';
  const panel=document.createElement('section');panel.id='beer-chat-panel';panel.setAttribute('aria-label','Trò chuyện với Hikari');
- panel.innerHTML='<header class="bc-head"><div class="bc-avatar">H</div><div><strong>HIKARI HAIR STUDIO</strong><div class="bc-status">Tư vấn viên trực tuyến · AI + nhân viên</div></div><button class="bc-close" type="button" aria-label="Đóng">×</button></header><div class="bc-messages" aria-live="polite"><div class="bc-msg bot">Hikari xin chào! ✨\nMình có thể giúp bạn tìm hiểu dịch vụ, tham khảo giá và đặt lịch. Bạn đang quan tâm đến dịch vụ nào?</div></div><div class="bc-quick"><button type="button">Bảng giá</button><button type="button">Tư vấn màu tóc</button><button type="button">Đặt lịch</button><button type="button">Gặp nhân viên</button></div><form class="bc-compose"><input aria-label="Tin nhắn" placeholder="Nhập tin nhắn..." autocomplete="off"><button type="submit" aria-label="Gửi">➤</button></form><div class="bc-foot">Kênh chat đang ở chế độ chờ kết nối máy chủ bảo mật.</div>';
+ panel.innerHTML='<header class="bc-head"><div class="bc-avatar">H</div><div><strong>HIKARI HAIR STUDIO</strong><div class="bc-status">Trợ lý tư vấn Hikari</div></div><button class="bc-close" type="button" aria-label="Đóng">×</button></header><div class="bc-messages" aria-live="polite"><div class="bc-msg bot">Hikari xin chào! ✨\\nMình có thể tư vấn sơ qua về dịch vụ, tham khảo giá và hướng dẫn đặt lịch. Bạn đang quan tâm điều gì?</div></div><div class="bc-quick"><button type="button">Bảng giá</button><button type="button">Tư vấn màu tóc</button><button type="button">Đặt lịch</button><button type="button">Gặp nhân viên</button></div><form class="bc-compose"><input aria-label="Tin nhắn" placeholder="Nhập tin nhắn..." autocomplete="off" maxlength="1500"><button type="submit" aria-label="Gửi">➤</button></form><div class="bc-foot">Tư vấn tham khảo · Cần đánh giá tóc? Hikari sẽ hỗ trợ trực tiếp.</div>';
  document.body.append(launcher,panel);
  const messages=panel.querySelector('.bc-messages'),form=panel.querySelector('form'),input=panel.querySelector('input');
- const add=(text,who='bot')=>{const el=document.createElement('div');el.className='bc-msg '+who;el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight};
+ const history=[];
+ const add=(text,who='bot')=>{const el=document.createElement('div');el.className='bc-msg '+who;el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el};
  const open=()=>{panel.classList.add('is-open');launcher.setAttribute('aria-expanded','true');input.focus()};
  const close=()=>{panel.classList.remove('is-open');launcher.setAttribute('aria-expanded','false')};
  launcher.addEventListener('click',()=>panel.classList.contains('is-open')?close():open());
  panel.querySelector('.bc-close').addEventListener('click',close);
  async function send(text){
   const value=(text||'').trim();if(!value)return;add(value,'user');input.value='';
-  // Backend endpoint is intentionally not enabled until its secret-backed service is configured.
-  add('Cảm ơn bạn đã nhắn Hikari! Hệ thống tư vấn tự động đang được hoàn thiện. Bạn có thể liên hệ nhân viên ngay qua Zalo để được hỗ trợ: 0356788663.','bot');
+  history.push({role:'user',content:value});
+  if(!API_URL){add('Trợ lý AI đang chờ cấu hình máy chủ. Bạn có thể đặt lịch tại https://salonso.net/hikari-salon hoặc liên hệ Zalo 0356788663 nhé.');return;}
+  const pending=add('Hikari đang xem thông tin…');
+  try{
+   const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:value,history:history.slice(0,-1)})});
+   const data=await response.json();pending.remove();
+   if(!response.ok||!data.reply)throw new Error(data.error||'Request failed');
+   add(data.reply);history.push({role:'assistant',content:data.reply});
+  }catch(e){pending.remove();add('Mình chưa kết nối được lúc này. Bạn liên hệ nhân viên Hikari qua Zalo 0356788663 nhé.');}
  }
  form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
  panel.querySelectorAll('.bc-quick button').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
