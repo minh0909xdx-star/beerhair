@@ -3,9 +3,9 @@
  const API_URL = window.HIKARI_CHAT_API_URL || "";
  const launcher=document.createElement('button');
  launcher.id='beer-chat-launcher';launcher.type='button';launcher.setAttribute('aria-expanded','false');
- launcher.innerHTML='✦ <span>Chat với Hikari</span>';
- const panel=document.createElement('section');panel.id='beer-chat-panel';panel.setAttribute('aria-label','Trò chuyện với Hikari');
- panel.innerHTML='<header class="bc-head"><div class="bc-avatar">H</div><div><strong>HIKARI HAIR STUDIO</strong><div class="bc-status">Trợ lý tư vấn Hikari</div></div><button class="bc-close" type="button" aria-label="Đóng">×</button></header><div class="bc-messages" aria-live="polite"><div class="bc-msg bot">Hikari xin chào! ✨\\nMình có thể tư vấn sơ qua về dịch vụ, tham khảo giá và hướng dẫn đặt lịch. Bạn đang quan tâm điều gì?</div></div><div class="bc-quick"><button type="button">Bảng giá</button><button type="button">Tư vấn màu tóc</button><button type="button">Đặt lịch</button><button type="button">Gặp nhân viên</button></div><form class="bc-compose"><input aria-label="Tin nhắn" placeholder="Nhập tin nhắn..." autocomplete="off" maxlength="1500"><button type="submit" aria-label="Gửi">➤</button></form><div class="bc-foot">Tư vấn tham khảo · Cần đánh giá tóc? Hikari sẽ hỗ trợ trực tiếp.</div>';
+ launcher.innerHTML='✦ <span>Chat với AnhBeer Hair</span>';
+ const panel=document.createElement('section');panel.id='beer-chat-panel';panel.setAttribute('aria-label','Trò chuyện với AnhBeer Hair');
+ panel.innerHTML='<header class="bc-head"><div class="bc-avatar">H</div><div><strong>AnhBeer Hair</strong><div class="bc-status">Trợ lý tư vấn AnhBeer Hair</div></div><button class="bc-close" type="button" aria-label="Đóng">×</button></header><div class="bc-messages" aria-live="polite"><div class="bc-msg bot">AnhBeer Hair xin chào! ✨\\nMình có thể tư vấn sơ qua về dịch vụ, tham khảo giá và hướng dẫn đặt lịch. Bạn đang quan tâm điều gì?</div></div><div class="bc-quick"><button type="button">Bảng giá</button><button type="button">Tư vấn màu tóc</button><button type="button">Đặt lịch</button><button type="button">Gặp nhân viên</button></div><form class="bc-compose"><input aria-label="Tin nhắn" placeholder="Nhập tin nhắn..." autocomplete="off" maxlength="1500"><button type="submit" aria-label="Gửi">➤</button></form><div class="bc-foot">Tư vấn tham khảo · Cần đánh giá tóc? AnhBeer Hair sẽ hỗ trợ trực tiếp.</div>';
  document.body.append(launcher,panel);
  const messages=panel.querySelector('.bc-messages'),form=panel.querySelector('form'),input=panel.querySelector('input');
  const history=[];
@@ -18,7 +18,7 @@
   const value=(text||'').trim();if(!value)return;add(value,'user');input.value='';
   history.push({role:'user',content:value});
   if(!API_URL){add('Trợ lý AI đang chờ cấu hình máy chủ. Bạn có thể đặt lịch tại https://salonso.net/hikari-salon hoặc liên hệ Zalo 0356788663 nhé.');return;}
-  const pending=add('Hikari đang xem thông tin…');
+  const pending=add('AnhBeer Hair đang xem thông tin…');
   try{
    const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:value,history:history.slice(0,-1)})});
    const data=await response.json();pending.remove();
