@@ -1,0 +1,6 @@
+Beerhair Vietnamese welcome audio: “Chào bạn, cảm ơn bạn đã ghé. Cứ thong thả xem nhé.”
+Synthesized locally with Piper, Vietnamese vi_VN/vais1000/medium (rhasspy/piper-voices).
+Model card: https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD
+Dataset: VAIS-1000 Vietnamese Speech Synthesis Corpus (Vietnam AI System): https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus
+Dataset license: https://creativecommons.org/licenses/by/4.0/
+Audio slowed, filtered, normalized and encoded to MP3 for Beerhair. No source recordings or model files are hosted here.
