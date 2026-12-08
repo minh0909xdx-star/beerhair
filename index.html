@@ -50,6 +50,15 @@
 @media(max-height:650px){.cover-card{height:70vh;min-height:360px}.cm-mark{width:85px;height:85px;font-size:34px;margin-bottom:20px}.cover-tap{margin-top:22px}}
 
 
+/* Desktop crop keeps the portrait above the centered heading. */
+@media (min-width: 1025px) {
+  .hero {
+    background-image: linear-gradient(180deg, rgba(8,8,8,.14) 0%, rgba(8,8,8,.24) 33%, rgba(8,8,8,.68) 64%, rgba(8,8,8,.86) 100%), url("assets/images/anh-beer-hero.jpg");
+    background-position: center, center 18%;
+  }
+  .hero-inner { text-shadow: 0 2px 14px rgba(0,0,0,.78); }
+}
+
 /* Responsive layout: desktop, tablet and mobile */
 @media (min-width: 1200px) {
   .wrap { width: min(1160px, calc(100% - 64px)); }
