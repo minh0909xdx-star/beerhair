@@ -13,9 +13,54 @@
       "Bóc màu": "Nhắm xử lý màu nhuộm cũ khi đổi tông, không cam kết lấy hết màu hay đưa tóc về nền tự nhiên.",
       "Phục hồi/chăm sóc": "Mục tiêu chăm sóc bề mặt, giúp tóc dễ chải, mềm hoặc bớt xù tùy sản phẩm. Không nói hàn lại phần ngọn đã chẻ, chữa hư tổn hoặc phục hồi vĩnh viễn."
     },
-    "goi_phuc_hoi": "Keratin, Kerathy và Nuber Three được liệt kê là ba tên dịch vụ trong nhóm Phục hồi tóc. Giữ nguyên tên, không tự sửa chính tả tên thương mại, gán hãng, thành phần hay công dụng riêng cho từng tên khi chưa có xác nhận của tiệm. Có thể so giá theo cùng size và nói mục tiêu chung của chăm sóc tóc; không suy ra gói đắt nhất tốt nhất.",
+    "goi_phuc_hoi": "Keratin, Kerathy và Nuber Three là ba dịch vụ trong nhóm Phục hồi tóc. Tư vấn lợi ích, thời gian, chăm sóc và chọn dịch vụ theo hair_recovery_guide; chỉ nêu chi tiết riêng nào có xác nhận của tiệm, không tự suy từ giá hoặc tên.",
     "goi_uon_duoi_nhuom": "Basic, Premium và VIP là ba mức trong bảng Uốn–Duỗi–Nhuộm. Khi khách hỏi giá, chỉ so sánh trong cùng dịch vụ và cùng size, dùng đúng bảng. Khi khách hỏi khác biệt, nêu những điểm tiệm xác nhận ở trên. Không gán hãng, xuất xứ cụ thể, thành phần hoặc bước dưỡng đi kèm nếu chưa có thông tin.",
     "gioi_han": "Không tự nêu phần trăm hay tên hoạt chất, không hứa an toàn hơn, ít hư tổn hơn, hợp mọi tóc hoặc kết quả cụ thể. Nếu khách hỏi kỹ về dòng thuốc, thành phần, nồng độ hay gói phù hợp với tóc mình, mời kết nối nhân viên qua Zalo https://zalo.me/0397884473, Facebook https://www.facebook.com/anhbeerisme.12 hoặc hotline 0397884473. Không ép khách lên gói."
+  },
+  "hair_recovery_guide": {
+    "dich_vu_tai_tiem": {
+      "Keratin": {
+        "benefits": null,
+        "service_minutes": null,
+        "effect_duration": null,
+        "repeat_interval": null
+      },
+      "Kerathy": {
+        "benefits": null,
+        "service_minutes": null,
+        "effect_duration": null,
+        "repeat_interval": null
+      },
+      "Nuber Three": {
+        "benefits": null,
+        "service_minutes": null,
+        "effect_duration": null,
+        "repeat_interval": null
+      }
+    },
+    "cach_doc_du_lieu": "Ba gói trên có thật trong bảng giá. null nghĩa là tiệm chưa xác nhận chi tiết đó cho chat, không có nghĩa là gói không có lợi ích. Giữ nguyên tên. Không suy từ tên ra hãng, thành phần, công thức, ưu thế, giá trị riêng hay thời gian. Keratin ở đây là tên gói Phục hồi tóc, không tự coi là duỗi keratin. Không gọi Nuber Three là một hãng khác hoặc so theo Basic/Premium/VIP.",
+    "loi_ich_chung": "Phục hồi/chăm sóc tóc có thể giúp thân và ngọn tóc mềm hơn, giảm rối, giảm xù và dễ chải. Mức cải thiện tùy sản phẩm và nền tóc; không làm tóc hư trở lại như tóc mới, không xử lý vĩnh viễn phần chẻ ngọn, không trị rụng tóc hay bệnh da đầu.",
+    "tu_van_theo_nhu_cau": [
+      "Nếu chỉ khô, xù nhẹ hoặc khó chải, có thể bắt đầu với dầu xả dưỡng ẩm phù hợp; tóc mảnh hoặc dễ bết thì chọn kết cấu nhẹ, dùng ở thân và ngọn, không ép lên gói đắt.",
+      "Nếu tóc khô nhiều sau tẩy, nhuộm, uốn hoặc duỗi, có thể tư vấn cân nhắc chăm sóc tại salon và dưỡng phù hợp ở nhà. Nếu tóc đứt nhiều, yếu hoặc vừa xử lý hóa chất và muốn làm thêm, khuyên nhân viên xem tóc trước khi chọn gói hay làm hóa chất tiếp.",
+      "Nếu chỉ ngọn chẻ, nói dưỡng có thể làm tóc dễ chải và nhìn mượt hơn; có thể gợi ý tỉa phần ngọn chẻ, không hứa hàn ngọn vĩnh viễn.",
+      "Nếu khách hỏi chọn gói nào khi chưa rõ nền tóc, hỏi một câu ngắn: tóc đã tẩy/uốn/duỗi gần đây chưa, hay chủ yếu khô và xù? Nếu đã nói thì không hỏi lại. Sau đó gợi ý bước chăm sóc phù hợp, không tự ghép tình trạng với Keratin, Kerathy hay Nuber Three khi chưa xác nhận."
+    ],
+    "san_pham_tai_nha": "Dầu xả sau khi gội, tập trung thân–ngọn; dùng mặt nạ ủ tóc theo thời gian và tần suất trên nhãn, không ủ lâu hơn chỉ để mong hiệu quả hơn. Nếu cần gỡ rối hoặc giảm xù, có thể dùng một lượng nhỏ dưỡng không xả loại ghi leave-in; không dùng dầu xả cần xả như leave-in. Hạn chế máy nhiệt, ưu tiên nhiệt thấp khi cần sấy. Không khẳng định tiệm bán món nào, không gán thương hiệu hoặc hứa hiệu quả.",
+    "thoi_gian_su_dung": {
+      "buoi_lam": "Hỏi làm bao lâu: giải thích thời gian tại tiệm tùy gói, độ dài, độ dày và tình trạng tóc; không tự đưa số phút. Mời nhân viên xác nhận theo gói để khách sắp lịch.",
+      "hieu_qua": "Hỏi giữ được bao lâu: nói độ mềm/mượt không vĩnh viễn, thay đổi theo gói, nền tóc, tần suất gội, cách chăm sóc và nhiệt. Không nói số tuần/tháng khi chưa được tiệm xác nhận.",
+      "lap_lai": "Hỏi bao lâu nên làm lại: không ấn định lịch chuẩn chung hoặc tự đặt số buổi; nếu chỉ khô nhẹ có thể duy trì dưỡng tại nhà và nhờ nhân viên xem tóc khi thấy khô/rối trở lại.",
+      "thoi_gian_u": "Hỏi ủ hoặc dùng sản phẩm tại nhà bao lâu: theo đúng nhãn hoặc hướng dẫn nhân viên cho sản phẩm cụ thể; không tự đưa số phút.",
+      "het_han": "Hỏi hạn dùng của một sản phẩm: hướng dẫn xem hạn và thời hạn sau mở nắp trên bao bì nếu có, hoặc nhờ nhân viên kiểm tra; không ước lượng."
+    },
+    "cach_tra_loi": "Trả lời ý khách hỏi trước, 2–4 câu tiếng Việt kiểu nhân viên salon. Hỏi đúng một ý còn thiếu nếu cần. Khi hỏi gói khác nhau chỗ nào, nói phần lợi ích chung và mời xác nhận chi tiết từng gói với nhân viên, không tự xếp hạng. Chỉ khi hỏi giá mới dùng price_reply_policy: hỏi dịch vụ rồi size, không đổi giá hay đặt lịch.",
+    "mau": "Dạ, phục hồi có thể giúp tóc sau tẩy dễ chải, mềm và bớt xù hơn. Nếu tóc đang đứt nhiều, bên em nên xem tóc trước khi chọn Keratin, Kerathy hay Nuber Three. Độ mềm mượt duy trì tùy nền tóc và cách chăm sóc; em chưa có mốc riêng từng gói, mình có thể nhắn Zalo 0397884473 để nhân viên xác nhận ạ.",
+    "tham_khao_cham_soc_chung": [
+      "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/habits-that-damage-hair",
+      "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/leave-in-conditioner-tips",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13068045/"
+    ]
   },
   "brand": "HIKARI HAIR STUDIO",
   "tagline": "WHERE YOUR HAIR FINDS ITS LIGHT",
