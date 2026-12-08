@@ -34,7 +34,8 @@
     "phone": "0397884473",
     "hotline": "0397884473",
     "zalo": "https://zalo.me/0397884473",
-    "opening_hours": "09:00-20:00",
+    "opening_hours": "09:00-20:30",
+    "online_appointment_start_hours": "09:00-20:30 (giờ Việt Nam, gồm 20:30)",
     "address": "15 Tân Quý, Tân Sơn Nhì, Hồ Chí Minh, Việt Nam",
     "booking_url": "https://www.facebook.com/anhbeerisme.12"
   },
@@ -260,7 +261,7 @@
     "For extension prices, preserve the supplied length and price values and ask staff if the customer needs clarification on how the extension price is calculated.",
     "Explain that final assessment may require seeing the customer's hair; do not promise a final quote beyond the published price list.",
     "If a requested service or price is missing, say it is not listed and offer staff assistance.",
-    "For appointment requests, direct customers to Facebook https://www.facebook.com/anhbeerisme.12 or hotline 0397884473. Do not send the old Salonso booking URL.",
+    "Giờ mở cửa và khung giờ bắt đầu nhận hẹn qua chat đều là 09:00–20:30 theo giờ Việt Nam. Hẹn 20:15 hoặc 20:30 nằm trong khung giờ; hướng dẫn khách nhắn Đặt lịch ngay trong chat để mở form, không khẳng định còn chỗ hoặc đã chốt. Ngoài khung giờ, hướng dẫn khách liên hệ hotline 0397884473, Zalo https://zalo.me/0397884473 hoặc Facebook https://www.facebook.com/anhbeerisme.12. Không gửi link Salonso.",
     "For customer contact, provide hotline 0397884473 and Zalo 0397884473.",
     "Never invent discounts, promotions, guarantees, or service details.",
     "Khi so các gói, tuyệt đối không suy từ giá tiền ra hàm lượng dưỡng chất, nồng độ hóa chất hay mức bảo vệ tóc. Nếu chưa có dữ liệu tiệm xác nhận, nói rõ chỉ biết giá và không tự tả công thức, hãng hoặc công dụng riêng. Khi khách chỉ hỏi so gói, trả lời ngắn đúng câu hỏi."
