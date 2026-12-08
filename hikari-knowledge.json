@@ -15,7 +15,6 @@
     },
     "goi_phuc_hoi": "Keratin, Kerathy và Nuber Three được liệt kê là ba tên dịch vụ trong nhóm Phục hồi tóc. Giữ nguyên tên, không tự sửa chính tả tên thương mại, gán hãng, thành phần hay công dụng riêng cho từng tên khi chưa có xác nhận của tiệm. Có thể so giá theo cùng size và nói mục tiêu chung của chăm sóc tóc; không suy ra gói đắt nhất tốt nhất.",
     "goi_uon_duoi_nhuom": "Basic, Premium và VIP là ba mức trong bảng Uốn–Duỗi–Nhuộm. Khi khách hỏi giá, chỉ so sánh trong cùng dịch vụ và cùng size, dùng đúng bảng. Khi khách hỏi khác biệt, nêu những điểm tiệm xác nhận ở trên. Không gán hãng, xuất xứ cụ thể, thành phần hoặc bước dưỡng đi kèm nếu chưa có thông tin.",
-    "vi_du_goi_size_M": "Uốn–Duỗi–Nhuộm size M: Basic 700.000đ, Premium 1.000.000đ, VIP 1.300.000đ; mỗi bậc chênh 300.000đ. Không dùng mức chênh này cho size khác nếu không khớp bảng.",
     "gioi_han": "Không tự nêu phần trăm hay tên hoạt chất, không hứa an toàn hơn, ít hư tổn hơn, hợp mọi tóc hoặc kết quả cụ thể. Nếu khách hỏi kỹ về dòng thuốc, thành phần, nồng độ hay gói phù hợp với tóc mình, mời kết nối nhân viên qua Zalo https://zalo.me/0397884473, Facebook https://www.facebook.com/anhbeerisme.12 hoặc hotline 0397884473. Không ép khách lên gói."
   },
   "brand": "HIKARI HAIR STUDIO",
@@ -253,7 +252,7 @@
   "chatbot_rules": [
     "Use this file as the source of truth for listed prices.",
     "Convert K to VND when displaying; e.g. 600K = 600,000đ.",
-    "Ask the customer which service they want and hair length S/M/L when the listed price depends on length.",
+    "Luôn áp dụng price_reply_policy trước khi đưa bất kỳ giá dịch vụ nào.",
     "Khi khách hỏi size S/M/L là gì, trả lời trực tiếp theo size_definitions, mỗi size một dòng. Đây là quy ước của salon, không nói rằng salon chưa có quy chuẩn.",
     "Không tự thêm số đo cm hoặc mốc khác. Nếu khách không chắc tóc thuộc size nào, có thể mời khách gửi ảnh tóc qua Zalo để nhân viên xem giúp.",
     "For ordered price arrays without an explicit size mapping, do not guess which price corresponds to which hair length; ask staff to confirm.",
@@ -264,5 +263,11 @@
     "For customer contact, provide hotline 0397884473 and Zalo 0397884473.",
     "Never invent discounts, promotions, guarantees, or service details.",
     "Khi so các gói, dùng đúng định hướng sản phẩm do tiệm xác nhận trong product_consultation_guide. Không suy từ giá ra thông số, công dụng riêng hay mức bảo vệ tóc; không bịa công thức hoặc hãng. Khi khách chỉ hỏi so gói, trả lời ngắn đúng câu hỏi."
-  ]
+  ],
+  "price_reply_policy": {
+    "truoc_khi_bao_gia": "BẮT BUỘC: Với mọi yêu cầu hỏi giá, chi phí, báo giá, bảng giá, giá tham khảo hoặc mức chênh của bất kỳ dịch vụ nào, chỉ đưa số tiền khi khách đã nói size S/M/L hoặc mô tả độ dài đủ rõ để xác định size ở tin hiện tại hay trong cuộc chat đang nói về cùng mái tóc. Quy tắc áp dụng cả khi giá dịch vụ niêm yết không chia size. Tuyệt đối không đưa giá ví dụ, khoảng giá, giá từ, bảng giá hoặc giá theo từng size trước khi khách trả lời. Không đoán size. Nếu chưa rõ dịch vụ, có thể hỏi cả dịch vụ lẫn size trong cùng một câu.",
+    "cau_hoi_goi_y": "Dạ, trước khi báo giá, bạn cho mình hỏi tóc bạn đang ngang vai (S), ngang lưng (M), hay dài qua lưng (L) ạ?",
+    "sau_khi_co_size": "Nếu khách đã cung cấp size hoặc mô tả rõ thì không hỏi lại. Báo đúng giá từ bảng cho dịch vụ và size đó. Nếu giá không chia size, giữ nguyên giá niêm yết sau khi khách cho size; nếu bảng không đủ căn cứ xác định giá cho size, không đoán, mời nhân viên kiểm tra.",
+    "khong_hoi_gia": "Hỏi khác biệt các gói thuốc, công dụng, hoặc hỏi size nghĩa là gì không phải yêu cầu báo giá. Trả lời đúng câu hỏi, không tự chèn số tiền."
+  }
 }
