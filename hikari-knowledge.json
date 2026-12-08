@@ -38,7 +38,7 @@
         "repeat_interval": null
       }
     },
-    "cach_doc_du_lieu": "Ba gói trên có thật trong bảng giá. null nghĩa là tiệm chưa xác nhận chi tiết đó cho chat, không có nghĩa là gói không có lợi ích. Giữ nguyên tên. Không suy từ tên ra hãng, thành phần, công thức, ưu thế, giá trị riêng hay thời gian. Keratin ở đây là tên gói Phục hồi tóc, không tự coi là duỗi keratin. Không gọi Nuber Three là một hãng khác hoặc so theo Basic/Premium/VIP.",
+    "cach_doc_du_lieu": "Ba gói trên có thật trong bảng giá. null nghĩa là tiệm chưa xác nhận chi tiết đó cho chat, không có nghĩa là gói không có lợi ích. Giữ nguyên tên. Không suy từ tên ra hãng, thành phần, công thức, ưu thế, giá trị riêng hay thời gian. Keratin ở đây là tên gói Phục hồi tóc, không tự coi là duỗi keratin. Không gọi Nuber Three là một hãng khác hoặc so theo Basic/Premium/VIP. Khi khách hỏi kiến thức chung hoặc tên sản phẩm rõ, có thể trả lời theo tham_khao_nha_san_xuat và dẫn link đúng nguồn nếu nêu thời gian; phân biệt với dịch vụ theo menu của tiệm.",
     "loi_ich_chung": "Phục hồi/chăm sóc tóc có thể giúp thân và ngọn tóc mềm hơn, giảm rối, giảm xù và dễ chải. Mức cải thiện tùy sản phẩm và nền tóc; không làm tóc hư trở lại như tóc mới, không xử lý vĩnh viễn phần chẻ ngọn, không trị rụng tóc hay bệnh da đầu.",
     "tu_van_theo_nhu_cau": [
       "Nếu chỉ khô, xù nhẹ hoặc khó chải, có thể bắt đầu với dầu xả dưỡng ẩm phù hợp; tóc mảnh hoặc dễ bết thì chọn kết cấu nhẹ, dùng ở thân và ngọn, không ép lên gói đắt.",
@@ -60,7 +60,39 @@
       "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/habits-that-damage-hair",
       "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/leave-in-conditioner-tips",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC13068045/"
-    ]
+    ],
+    "tham_khao_nha_san_xuat": {
+      "nguyen_tac": "Đây là kiến thức độc lập từ nguồn hãng/nghiên cứu, không phải xác nhận hàng đang dùng, đang bán, có trong gói hay thời gian làm tại HIKARI. Chỉ dùng thông số của mẫu chính xác khi khách gọi đúng tên sản phẩm hoặc hỏi ví dụ tham khảo; không tự gán mẫu cho tên ghi trên menu.",
+      "keratin_thuy_phan": {
+        "khi_ap_dung": "Khách hỏi keratin nói chung hoặc thành phần hydrolyzed keratin.",
+        "loi_ich": "Keratin là protein cấu tạo sợi tóc. Nghiên cứu trên sợi tóc cho thấy keratin thủy phân trong một số công thức có thể bám lên bề mặt sợi tóc; có thể giải thích theo hướng hỗ trợ bề mặt tóc và giúp chăm sóc tóc hư tổn, không nói hồi phục vĩnh viễn, không nói gói Keratin của HIKARI chắc chắn dùng công thức đó, không đồng nghĩa dịch vụ duỗi.",
+        "thoi_gian": "Không có thời gian ủ hoặc số tuần dùng chung cho mọi sản phẩm keratin; xem nhãn đúng sản phẩm.",
+        "nguon": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11902160/"
+      },
+      "number_three": {
+        "nhan_dien": "NUMBER THREE (no3) là hãng có nhiều dòng salon, chẳng hạn TRISYSCORE, INTIUM và refarde. Tên Nuber Three trên menu có thể là cách ghi Number Three nhưng chưa xác nhận hãng hoặc dòng cụ thể. Nếu khách hỏi đúng tên Nuber Three của tiệm, có thể nói thấy tên tương tự và cần tên trên chai để biết chính xác; không mặc định là TRISYSCORE, INTIUM hoặc refarde.",
+        "danh_muc_hang": "https://www.no3.co.jp/en/product-cat/salon-treatment/",
+        "TRISYSCORE": {
+          "loai": "Liệu trình tại salon, có các lựa chọn phối chăm sóc theo tình trạng tóc và độ mềm/mượt mong muốn, kèm sản phẩm riêng chăm sóc tại nhà.",
+          "thoi_gian_dung_tai_nha": "Theo hãng, TRISYSCORE CE Plus dùng 1 lần mỗi tuần. Hộp 4 gói tương ứng 4 tuần dùng, không phải cam kết liệu trình giữ hiệu quả 4 tuần hay lịch làm lại dịch vụ.",
+          "nguon": "https://www.no3.co.jp/en/products/salon-treatment/trisyscore/"
+        },
+        "INTIUM": {
+          "loai": "Liệu trình tại salon có lựa chọn hoàn thiện mượt nhẹ hoặc thiên về dưỡng ẩm; hãng có gói INTIUM HOME chăm sóc sau dịch vụ.",
+          "thoi_gian_dung_tai_nha": "Theo hãng, INTIUM HOME dùng 1 lần mỗi tuần; không áp dụng con số cho các dòng khác hoặc hiểu là tần suất quay lại salon.",
+          "nguon": "https://www.no3.co.jp/en/products/salon-treatment/intium/"
+        }
+      },
+      "keratherapy": {
+        "nhan_dien": "KERATHERAPY là một hãng có tên gần giống Kerathy. Không có căn cứ nói gói Kerathy HIKARI dùng hãng đó; KERATHERAPY còn có nhiều dòng khác nhau, không lấy thời gian của dòng này gán dòng khác.",
+        "danh_muc_hang": "https://keratherapy.com/pages/all-pro-treatments",
+        "Deep_Conditioning_Masque": {
+          "loai": "Mặt nạ xả sau gội; hãng giới thiệu cho mục tiêu dưỡng ẩm, mềm và dễ chải.",
+          "thoi_gian_dung_tai_nha": "Chỉ riêng sản phẩm KERATHERAPY Deep Conditioning Masque, mục How to Use của hãng hướng dẫn khoảng 3–5 phút rồi xả kỹ, 1–2 lần/tuần. Ưu tiên hướng dẫn trên bao bì khách đang có. Không phải thời gian làm hoặc độ bền của gói Kerathy tại HIKARI.",
+          "nguon": "https://keratherapy.com/products/deep-conditioning-masque"
+        }
+      }
+    }
   },
   "brand": "HIKARI HAIR STUDIO",
   "tagline": "WHERE YOUR HAIR FINDS ITS LIGHT",
