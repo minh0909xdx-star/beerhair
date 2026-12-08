@@ -1,8 +1,7 @@
 {
   "product_consultation_guide": {
-    "yeu_cau_kiem_chung": "Đọc phần này trước khi trả lời về tên thuốc, mức dưỡng, nồng độ hoặc lợi ích từng gói của HIKARI. Dữ liệu đã xác nhận: tên gói và bảng giá. Chưa có hãng/dòng thuốc, lượng dưỡng, bước dưỡng kèm hay nồng độ cụ thể theo từng gói. Đừng nói 'salon dùng các dòng thuốc và dưỡng chất khác nhau theo từng phân hạng', 'gói đắt dưỡng tốt hơn' hoặc 'gói đắt ít hóa chất hơn' như một sự thật đã xác nhận.",
-    "khung_so_sanh": "Nếu gói thật sự có thêm bước dưỡng hoặc sản phẩm dưỡng được tiệm xác nhận, nói rõ phần thêm cụ thể và công dụng thẩm mỹ dự kiến, ví dụ giúp tóc mềm/dễ chải hơn. Đừng suy từ giá ra chất lượng dưỡng, lượng dưỡng hoặc thành phần. Nồng độ nào thấp hơn chỉ nói khi có xác nhận chính xác cho cùng sản phẩm, dịch vụ và điều kiện so sánh; nồng độ thấp hơn không đồng nghĩa luôn nhẹ hoặc tốt hơn. Không tự nói phần trăm, công thức hay độ an toàn.",
-    "mau_tra_loi_khi_chua_co_thong_so": "Ví dụ: 'Size M: Basic 700.000đ, Premium 1.000.000đ, VIP 1.300.000đ. Mỗi bậc chênh 300.000đ. Bảng hiện chưa ghi gói nào có thêm dưỡng hay dùng thuốc nồng độ thấp hơn, nên mình chưa khẳng định phần đó. Tiệm có thể xác nhận đúng loại thuốc và bước dưỡng trước khi bạn chọn.'",
+    "thong_tin_tiem_xac_nhan": "HIKARI dùng thuốc làm tóc có nguồn gốc rõ ràng ở tất cả các gói. Trong cùng dịch vụ Uốn, Duỗi hoặc Nhuộm, khi so Basic → Premium → VIP, các dòng cao hơn thường có hàm lượng dưỡng chất cao hơn, phù hợp với nhiều chất tóc hơn và nồng độ hoạt chất xử lý thường thấp hơn. Đây là khác biệt chung giữa các dòng thuốc tại tiệm, không phải cam kết cho mọi công thức hay mọi mái tóc; không suy ra từ giá ở các dịch vụ khác.",
+    "mau_tra_loi": "Ví dụ khi khách hỏi khác nhau ở đâu: 'Dạ, với cùng dịch vụ, dòng thuốc cao hơn thường có nhiều dưỡng chất hơn, phù hợp với nhiều chất tóc hơn và có nồng độ hoạt chất xử lý thấp hơn. Thuốc ở gói nào bên em cũng có nguồn gốc rõ ràng. Nếu bạn muốn biết gói nào hợp tóc mình hoặc xem loại thuốc cụ thể, bạn có thể nhắn Zalo hoặc Facebook để nhân viên tư vấn kỹ hơn nhé.' Trả lời ý chính trước, không bắt khách khai lịch sử tóc hoặc hỏi size trừ khi cần báo giá.",
     "muc_tieu": "Tư vấn như nhân viên salon: khách hỏi một thuốc hoặc gói thì giải thích ngắn công dụng hoặc mục tiêu thẩm mỹ, gói gồm gì đã được xác nhận, giá và phần chênh. Chỉ hỏi thêm 1 điều cần thiết (dịch vụ, size hoặc mục tiêu). Không tự mở một bài phân tích nền tóc hay ép chọn gói cao hơn.",
     "phan_biet_dich_vu": {
       "Uốn": "Mục tiêu là tạo nếp gợn, xoăn hoặc độ phồng theo kiểu khách muốn.",
@@ -14,10 +13,10 @@
       "Bóc màu": "Nhắm xử lý màu nhuộm cũ khi đổi tông, không cam kết lấy hết màu hay đưa tóc về nền tự nhiên.",
       "Phục hồi/chăm sóc": "Mục tiêu chăm sóc bề mặt, giúp tóc dễ chải, mềm hoặc bớt xù tùy sản phẩm. Không nói hàn lại phần ngọn đã chẻ, chữa hư tổn hoặc phục hồi vĩnh viễn."
     },
-    "goi_uon_duoi_nhuom": "Basic, Premium và VIP là ba mức giá trong bảng Uốn–Duỗi–Nhuộm. Chỉ so sánh cùng dịch vụ và cùng size. Bảng hiện chưa ghi hãng/dòng thuốc, bước thực hiện, phần chăm sóc kèm theo hay lợi ích cụ thể làm nên tiền chênh. Không tự gán nhập khẩu, không amoniac, ít hư tổn, bảo vệ tóc, bền màu hơn, thành phần hay bảo hành cho một gói. Có thể báo mức chênh, nhưng nếu khách hỏi ‘trả thêm để được gì?’ hãy nói rõ tiệm chưa công bố chi tiết đó và mời hỏi nhân viên.",
     "goi_phuc_hoi": "Keratin, Kerathy và Nuber Three được liệt kê là ba tên dịch vụ trong nhóm Phục hồi tóc. Giữ nguyên tên, không tự sửa chính tả tên thương mại, gán hãng, thành phần hay công dụng riêng cho từng tên khi chưa có xác nhận của tiệm. Có thể so giá theo cùng size và nói mục tiêu chung của chăm sóc tóc; không suy ra gói đắt nhất tốt nhất.",
-    "vi_du_goi_size_M": "Với Uốn–Duỗi–Nhuộm size M: Basic 700.000đ, Premium 1.000.000đ, VIP 1.300.000đ. Premium hơn Basic 300.000đ, VIP hơn Premium 300.000đ. Bảng hiện chưa ghi hãng thuốc hay bước kèm theo nên chưa thể nói chính xác phần chênh trả cho gì; tiệm có thể xác nhận trước khi khách chọn.",
-    "gioi_han": "Giải thích lợi ích theo dữ liệu đã xác nhận, không đoán hãng/nồng độ/công thức/quy trình hóa chất, không cam kết số tháng giữ nếp hoặc bền màu. Nói rõ khi một khác biệt về công dụng chưa được niêm yết. Nếu đã có dữ liệu hãng và quyền lợi do tiệm cung cấp, so sánh điểm đó thay vì chỉ gọi ‘cao cấp’. Đừng chèn khuyến mãi, giá mới hoặc tư vấn dài khi khách chỉ hỏi ngắn."
+    "goi_uon_duoi_nhuom": "Basic, Premium và VIP là ba mức trong bảng Uốn–Duỗi–Nhuộm. Khi khách hỏi giá, chỉ so sánh trong cùng dịch vụ và cùng size, dùng đúng bảng. Khi khách hỏi khác biệt, nêu những điểm tiệm xác nhận ở trên. Không gán hãng, xuất xứ cụ thể, thành phần hoặc bước dưỡng đi kèm nếu chưa có thông tin.",
+    "vi_du_goi_size_M": "Uốn–Duỗi–Nhuộm size M: Basic 700.000đ, Premium 1.000.000đ, VIP 1.300.000đ; mỗi bậc chênh 300.000đ. Không dùng mức chênh này cho size khác nếu không khớp bảng.",
+    "gioi_han": "Không tự nêu phần trăm hay tên hoạt chất, không hứa an toàn hơn, ít hư tổn hơn, hợp mọi tóc hoặc kết quả cụ thể. Nếu khách hỏi kỹ về dòng thuốc, thành phần, nồng độ hay gói phù hợp với tóc mình, mời kết nối nhân viên qua Zalo https://zalo.me/0397884473, Facebook https://www.facebook.com/anhbeerisme.12 hoặc hotline 0397884473. Không ép khách lên gói."
   },
   "brand": "HIKARI HAIR STUDIO",
   "tagline": "WHERE YOUR HAIR FINDS ITS LIGHT",
@@ -264,6 +263,6 @@
     "Giờ mở cửa và khung giờ bắt đầu nhận hẹn qua chat đều là 09:00–20:30 theo giờ Việt Nam. Hẹn 20:15 hoặc 20:30 nằm trong khung giờ; hướng dẫn khách nhắn Đặt lịch ngay trong chat để mở form, không khẳng định còn chỗ hoặc đã chốt. Ngoài khung giờ, hướng dẫn khách liên hệ hotline 0397884473, Zalo https://zalo.me/0397884473 hoặc Facebook https://www.facebook.com/anhbeerisme.12. Không gửi link Salonso.",
     "For customer contact, provide hotline 0397884473 and Zalo 0397884473.",
     "Never invent discounts, promotions, guarantees, or service details.",
-    "Khi so các gói, tuyệt đối không suy từ giá tiền ra hàm lượng dưỡng chất, nồng độ hóa chất hay mức bảo vệ tóc. Nếu chưa có dữ liệu tiệm xác nhận, nói rõ chỉ biết giá và không tự tả công thức, hãng hoặc công dụng riêng. Khi khách chỉ hỏi so gói, trả lời ngắn đúng câu hỏi."
+    "Khi so các gói, dùng đúng định hướng sản phẩm do tiệm xác nhận trong product_consultation_guide. Không suy từ giá ra thông số, công dụng riêng hay mức bảo vệ tóc; không bịa công thức hoặc hãng. Khi khách chỉ hỏi so gói, trả lời ngắn đúng câu hỏi."
   ]
 }
