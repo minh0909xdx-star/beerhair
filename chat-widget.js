@@ -16,9 +16,8 @@
   if(/\b(gia|gia ca|bao nhieu|tien|dat lich|booking|u dai|khuyen mai)\b/.test(q)) return '';
   const all=/\bs\s+(?:size\s+)?m\s+(?:(?:va|hay)\s+)?(?:size\s+)?l\b/.test(q);
   const size=/\b(size|co toc|kich thuoc toc)\b/.test(q);
-  const one=/\bsize\s+[sml]\b/.test(q);
   const ask=/\b(la gi|la sao|nghia la gi|the nao|la size nao|size nao|size gi|phan biet|khac nhau|tinh the nao)\b/.test(q);
-  if(!(all||(size&&ask)||one&&/^size [sml]$/.test(q)))return '';
+  if(!(all||(size&&ask)))return '';
   const label='Tiệm chia size theo độ dài tóc như sau:\n';
   return label+'S: tóc ngắn ngang vai.\nM: tóc lỡ ngang lưng.\nL: tóc dài qua lưng.';
  }
