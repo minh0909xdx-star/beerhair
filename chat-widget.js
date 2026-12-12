@@ -6,6 +6,20 @@
  launcher.innerHTML='✦ <span>Chat với AnhBeer Hair</span>';
  const panel=document.createElement('section');panel.id='beer-chat-panel';panel.setAttribute('aria-label','Trò chuyện với AnhBeer Hair');
  panel.innerHTML='<header class="bc-head"><div class="bc-avatar">H</div><div><strong>AnhBeer Hair</strong><div class="bc-status">Trợ lý tư vấn AnhBeer Hair</div></div><button class="bc-close" type="button" aria-label="Đóng">×</button></header><div class="bc-messages" aria-live="polite"><div class="bc-msg bot">AnhBeer Hair xin chào! ✨\nMình có thể tư vấn sơ qua về dịch vụ, tham khảo giá và hướng dẫn đặt lịch. Bạn đang quan tâm điều gì?</div></div><div class="bc-quick"><button type="button">Bảng giá</button><button type="button">Tư vấn màu tóc</button><button type="button">Đặt lịch</button><button type="button">Gặp nhân viên</button></div><form class="bc-compose"><input aria-label="Tin nhắn" placeholder="Nhập tin nhắn..." autocomplete="off" maxlength="1500"><button type="submit" aria-label="Gửi">➤</button></form><div class="bc-foot">Tư vấn tham khảo · Cần đánh giá tóc? AnhBeer Hair sẽ hỗ trợ trực tiếp.</div>';
+ const languageOptions=[['auto','Tự nhận diện / Auto'],['vi','Tiếng Việt'],['en','English'],['ko','한국어'],['ja','日本語'],['zh-CN','简体中文'],['zh-TW','繁體中文'],['fr','Français'],['de','Deutsch'],['ru','Русский'],['th','ไทย'],['id','Bahasa Indonesia'],['es','Español']];
+ const currencyOptions=[['auto','Tự chọn / Auto (VND)'],...['VND','USD','AUD','EUR','GBP','CAD','NZD','JPY','KRW','CNY','TWD','HKD','SGD','THB','MYR','IDR','PHP','INR'].map(code=>[code,code])];
+ const preferences=document.createElement('div');preferences.className='bc-preferences';
+ function preferenceControl(label,key,choices){
+  const field=document.createElement('label');field.textContent=label;
+  const select=document.createElement('select');select.setAttribute('aria-label',label);
+  for(const [value,caption] of choices){const opt=document.createElement('option');opt.value=value;opt.textContent=caption;select.append(opt);}
+  try{const saved=sessionStorage.getItem(key);if(choices.some(([value])=>value===saved))select.value=saved;}catch{}
+  select.addEventListener('change',()=>{try{sessionStorage.setItem(key,select.value);}catch{}});
+  field.append(select);preferences.append(field);return select;
+ }
+ const languagePicker=preferenceControl('Ngôn ngữ / Language','beer-chat-language',languageOptions);
+ const currencyPicker=preferenceControl('Tiền tệ / Currency','beer-chat-currency',currencyOptions);
+ panel.querySelector('.bc-head').after(preferences);
  document.body.append(launcher,panel);
  const messages=panel.querySelector('.bc-messages'),form=panel.querySelector('form'),input=panel.querySelector('input');
  const history=[];
@@ -64,6 +78,7 @@
   open(false);
   if(input.disabled||loadingBooking){panel.querySelector('.bc-book h3')?.focus();return;}
   const question='Cho mình hỏi giá '+service+' tóc.';
+  if(!['auto','vi'].includes(languagePicker.value)){send(question);return;}
   const reply='Bạn muốn hỏi giá '+service+' tóc đúng không? Trước khi báo giá, cho Beer biết độ dài tóc của bạn nhé:\nS: ngang vai\nM: ngang lưng\nL: qua lưng.';
   add(question,'user');
   const msg=add(reply);
@@ -84,12 +99,12 @@
   if(await booking?.maybeStart(value)){if(input.value.trim()===value)input.value='';return;}
   add(value,'user');input.value='';
   history.push({role:'user',content:value});
-  const sizeReply=getSizeReply(value);
+  const sizeReply=['auto','vi'].includes(languagePicker.value)?getSizeReply(value):'';
   if(sizeReply){add(sizeReply);history.push({role:'assistant',content:sizeReply});return;}
   if(!API_URL){add('Trợ lý AI đang chờ cấu hình máy chủ. Bạn có thể đặt lịch tại https://salonso.net/hikari-salon hoặc liên hệ Zalo 0397884473 nhé.');return;}
   const pending=add('AnhBeer Hair đang xem thông tin…');
   try{
-   const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:value,history:history.slice(0,-1)})});
+   const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:value,history:history.slice(0,-1),language:languagePicker.value,currency:currencyPicker.value})});
    const data=await response.json();pending.remove();
    if(!response.ok||!data.reply)throw new Error(data.error||'Request failed');
    add(data.reply);history.push({role:'assistant',content:data.reply});
