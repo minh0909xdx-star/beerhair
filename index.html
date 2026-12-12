@@ -202,9 +202,17 @@ a.btn.dark.booking-cta{color:#211b16;font-weight:700}
 .beer-quick-actions .beer-quick-contact:hover,.beer-quick-actions .beer-quick-contact:focus-visible{background:#674634;outline:2px solid #f5d8bb;outline-offset:2px}
 @media(max-width:480px){.beer-quick-actions{right:12px;bottom:12px;gap:5px}.beer-quick-actions .beer-quick-book{padding:8px 11px;letter-spacing:.07em}.beer-quick-extra{display:none}}
 </style>
+<style>
+.cover-language{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:17px;color:#e6d1bc;font-size:10px;letter-spacing:.07em}
+.cover-language select{max-width:min(210px,64vw);min-width:172px;min-height:34px;padding:4px 9px;border:1px solid #b99a7a9e;border-radius:4px;background:#231a16;color:#fff0df;font:14px Arial,sans-serif;letter-spacing:0}
+.cover-language select:focus-visible{outline:2px solid #f0d3b5;outline-offset:2px}
+#coverCard .cover-tap{margin-top:14px}
+@media(max-width:600px){.cover-language select{font-size:16px}.cover-language{margin-top:14px}}
+@media(max-height:540px){#coverCard .cm-mark{width:61px;height:61px;font-size:28px;margin-bottom:12px}#coverCard .cover-rule{margin:13px auto}#coverCard .cover-language{margin-top:10px}#coverCard .cover-tap{margin-top:10px}}
+</style>
 </head>
 <body>
-<div class="intro-cover" id="introCover" role="dialog" aria-label="Mở trang AnhbeerDesign"><div class="cover-wrap"><div class="cover-kicker">A personal hair story</div><div class="cover-card" id="coverCard"><div class="cm-mark">CM</div><div class="cover-name">AnhbeerDesign</div><div class="cover-sub">HAIR BY ANH BEER</div><div class="cover-rule"></div><div class="cover-invite">A little world of hair & style</div><button class="cover-tap" id="openCover" type="button">Chạm để mở</button><div class="cover-hint">Mở trang · Bật nhạc nền</div></div></div></div>
+<div class="intro-cover" id="introCover" role="dialog" aria-label="Mở trang AnhbeerDesign"><div class="cover-wrap"><div class="cover-kicker">A personal hair story</div><div class="cover-card" id="coverCard"><div class="cm-mark">CM</div><div class="cover-name">AnhbeerDesign</div><div class="cover-sub">HAIR BY ANH BEER</div><div class="cover-rule"></div><div class="cover-invite">A little world of hair & style</div><label class="cover-language" for="coverLanguage"><span>Ngôn ngữ / Language</span><select id="coverLanguage"><option value="auto">Tự nhận diện / Auto</option><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="es">Español</option></select></label><button class="cover-tap" id="openCover" type="button">Chạm để mở</button><div class="cover-hint">Mở trang · Bật nhạc nền</div></div></div></div>
 
 <header class="top"><div class="wrap nav"><a class="logo" href="#home">AnhbeerDesign<small>HAIR BY ANH BEER</small></a><nav class="links"><a href="#about">Giới thiệu</a><a href="#looks">Tác phẩm</a><a href="#feedback">Feedback</a><a href="#services">Dịch vụ</a><a href="#booking">Đặt lịch</a></nav><a class="btn dark booking-cta" href="#booking" data-beer-book>Đặt lịch với Beer</a></div></header>
 <main id="home">
@@ -412,7 +420,22 @@ toggle.addEventListener('click',()=>{
 </script><script>window.HIKARI_CHAT_API_URL="https://hikari-hair-studio-2.vercel.app/api/chat";</script>
 <style>.service-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.service-quote{cursor:pointer;background:transparent;color:var(--ink);padding:8px 9px}.service-quote:hover{background:var(--rust)}#booking button[data-beer-book]{cursor:pointer}[data-beer-book][hidden],[data-beer-price][hidden]{display:none!important}</style>
 <script src="./chat-booking.js?v=20261212-flow" defer></script>
-<script src="./chat-widget.js?v=20261212-language" defer></script>\n
+<script>(()=>{
+ const picker=document.getElementById('coverLanguage'), open=document.getElementById('openCover');
+ const hint=document.querySelector('#coverCard .cover-hint');if(!picker||!open||!hint)return;
+ const words={"vi":["Chạm để mở","Mở trang · Bật nhạc nền"],"en":["Tap to open","Open site · Play background music"],"ko":["눌러서 열기","사이트 열기 · 배경 음악 재생"],"ja":["タップして開く","サイトを開く · BGMを再生"],"zh-CN":["点击打开","打开网站 · 播放背景音乐"],"zh-TW":["點擊開啟","開啟網站 · 播放背景音樂"],"fr":["Toucher pour ouvrir","Ouvrir le site · Lancer la musique"],"de":["Zum Öffnen tippen","Seite öffnen · Musik abspielen"],"ru":["Нажмите, чтобы открыть","Открыть сайт · Включить музыку"],"th":["แตะเพื่อเปิด","เปิดเว็บไซต์ · เล่นเพลงพื้นหลัง"],"id":["Ketuk untuk membuka","Buka situs · Putar musik latar"],"es":["Toca para abrir","Abrir sitio · Reproducir música"]};
+ const valid=key=>Array.from(picker.options).some(option=>option.value===key);
+ let saved="auto";try{saved=sessionStorage.getItem('beer-chat-language')||"auto";}catch{}
+ function paint(key){const locale=key==="auto"?"vi":key;const copy=words[locale]||words.vi;picker.value=key;open.textContent=copy[0];open.lang=locale;hint.textContent=copy[1];hint.lang=locale;window.BeerhairSelectedLanguage=key;}
+ paint(valid(saved)?saved:"auto");
+ picker.addEventListener('change',()=>{
+  const key=picker.value;if(!valid(key))return;paint(key);
+  try{sessionStorage.setItem('beer-chat-language',key);}catch{}
+  window.dispatchEvent(new CustomEvent('beerhair:language-change',{detail:key}));
+ });
+ window.addEventListener('beerhair:language-change',event=>{const key=event.detail;if(picker.isConnected&&valid(key)&&picker.value!==key)paint(key);});
+})();</script>
+<script src="./chat-widget.js?v=20261212-entry-language" defer></script>\n
 <script>
 (() => {
  const root=document.getElementById('feedback');

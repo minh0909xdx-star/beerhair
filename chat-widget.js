@@ -19,6 +19,14 @@
  }
  const languagePicker=preferenceControl('Ngôn ngữ / Language','beer-chat-language',languageOptions);
  const currencyPicker=preferenceControl('Tiền tệ / Currency','beer-chat-currency',currencyOptions);
+ const validLanguage=key=>languageOptions.some(([value])=>value===key);
+ function followEntryLanguage(key){if(validLanguage(key))languagePicker.value=key;}
+ followEntryLanguage(window.BeerhairSelectedLanguage);
+ window.addEventListener('beerhair:language-change',event=>followEntryLanguage(event.detail));
+ languagePicker.addEventListener('change',()=>{
+  const key=languagePicker.value;if(!validLanguage(key))return;window.BeerhairSelectedLanguage=key;
+  window.dispatchEvent(new CustomEvent('beerhair:language-change',{detail:key}));
+ });
  panel.querySelector('.bc-head').after(preferences);
  document.body.append(launcher,panel);
  const messages=panel.querySelector('.bc-messages'),form=panel.querySelector('form'),input=panel.querySelector('input');
