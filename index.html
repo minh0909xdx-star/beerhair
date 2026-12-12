@@ -185,7 +185,7 @@ a.btn.dark.booking-cta{color:#211b16;font-weight:700}
 .beer-cover-controls button{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid #eed7c499;border-radius:50%;background:#171211c9;color:#fff3e8;font:32px/.8 Georgia,serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
 .beer-cover-controls button:hover,.beer-cover-controls button:focus-visible{background:#664634;outline:2px solid #fce4cc}
 .beer-cover-controls button[data-cover-step="-1"]{left:clamp(10px,1.8vw,27px)}.beer-cover-controls button[data-cover-step="1"]{right:clamp(10px,1.8vw,27px)}
-.beer-cover-controls span{position:absolute;z-index:3;bottom:10px;left:50%;transform:translateX(-50%);background:#191210e8;color:#ead7c8;border:1px solid #ae8b727d;border-radius:30px;padding:3px 10px;font-size:10px;letter-spacing:.13em}
+.beer-cover-status{position:absolute;z-index:3;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;white-space:nowrap;background:#191210e8;color:#ead7c8;border:1px solid #ae8b727d;border-radius:30px;padding:2px 5px 2px 10px;font-size:10px;letter-spacing:.13em}.beer-cover-controls button[data-cover-auto]{position:static;transform:none;width:auto;height:34px;border:0;border-radius:20px;font:600 11px Arial,sans-serif;padding:0 9px;color:#f9e8d9}
 #beer-welcome-contact{scroll-margin-top:20px}
 @media(max-width:720px){.beer-welcome{min-height:610px;grid-template-columns:1fr;gap:26px;padding:45px 46px 54px}.beer-welcome-copy h2{font-size:clamp(37px,8vw,57px);margin:10px 0 16px}.beer-welcome img{width:min(100%,350px);max-height:none}.beer-cover-controls button{width:36px;height:36px;font-size:27px}}
 </style>
@@ -203,8 +203,31 @@ a.btn.dark.booking-cta{color:#211b16;font-weight:700}
   <a class="beer-welcome-contact" href="#beer-welcome-contact">✦ Liên hệ</a>
  </div>
  <img src="./assets/images/beerhair-welcome.webp" alt="Anh Beer đang làm tóc tại salon" width="900" height="1200" loading="lazy" decoding="async">
-</section><div class="beer-cover-controls" hidden><button type="button" data-cover-step="-1" aria-label="Ảnh bìa trước">‹</button><button type="button" data-cover-step="1" aria-label="Ảnh bìa tiếp theo">›</button><span aria-live="polite" data-cover-count>01 / 02</span></div></div>
-<script>(()=>{const box=document.querySelector('.beer-cover-slides');if(!box)return;const pages=[box.querySelector('.hero'),box.querySelector('#beer-welcome')];const controls=box.querySelector('.beer-cover-controls');if(pages.some(page=>!page)||!controls)return;const count=controls.querySelector('[data-cover-count]');let position=0;controls.hidden=false;for(const button of controls.querySelectorAll('[data-cover-step]'))button.addEventListener('click',()=>{position=(position+Number(button.dataset.coverStep)+pages.length)%pages.length;pages.forEach((page,i)=>{page.hidden=i!==position;});count.textContent=String(position+1).padStart(2,'0')+' / 02';});})();</script>
+</section><div class="beer-cover-controls" hidden><button type="button" data-cover-step="-1" aria-label="Ảnh bìa trước">‹</button><button type="button" data-cover-step="1" aria-label="Ảnh bìa tiếp theo">›</button><div class="beer-cover-status"><span aria-live="off" data-cover-count>01 / 02</span><button type="button" data-cover-auto>Tạm dừng</button></div></div></div>
+<script>(()=>{
+ const box=document.querySelector('.beer-cover-slides');if(!box)return;
+ const pages=[box.querySelector('.hero'),box.querySelector('#beer-welcome')];
+ const controls=box.querySelector('.beer-cover-controls');
+ if(pages.some(page=>!page)||!controls)return;
+ const status=controls.querySelector('[data-cover-count]'),auto=controls.querySelector('[data-cover-auto]');
+ const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+ const intro=document.getElementById('openCover');
+ const changesEvery=12000;
+ let index=0, timer, entered=!intro, inView=true, paused=!!motion?.matches;
+ function clear(){clearTimeout(timer);}
+ function paint(){auto.textContent=paused?'Tự chuyển':'Tạm dừng';status.setAttribute('aria-live',paused?'polite':'off');}
+ function cycle(step){index=(index+step+pages.length)%pages.length;pages.forEach((page,i)=>{page.hidden=i!==index;});status.textContent=String(index+1).padStart(2,'0')+' / 02';}
+ function schedule(){clear();if(entered&&!paused&&inView&&!document.hidden&&!pages[index].contains(document.activeElement))timer=setTimeout(()=>{cycle(1);schedule();},changesEvery);}
+ controls.hidden=false;paint();
+ for(const button of controls.querySelectorAll('[data-cover-step]'))button.addEventListener('click',()=>{cycle(Number(button.dataset.coverStep));schedule();});
+ auto.addEventListener('click',()=>{paused=!paused;paint();schedule();});
+ box.addEventListener('focusin',schedule);box.addEventListener('focusout',()=>setTimeout(schedule,0));
+ document.addEventListener('visibilitychange',schedule);
+ motion?.addEventListener?.('change',event=>{paused=event.matches;paint();schedule();});
+ intro?.addEventListener('click',()=>{entered=true;schedule();},{once:true});
+ if('IntersectionObserver' in window){inView=false;new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;schedule();},{threshold:0.15}).observe(box);}
+ schedule();
+})();</script>
 <section class="section" id="about"><div class="wrap about"><div class="about-art"><span>the art of hair</span></div><div><div class="eyebrow">Meet your hair designer</div><h2>Chào, mình là Anh Beer.</h2><p>AnhbeerDesign là portfolio cá nhân của Anh Beer — nơi lưu giữ những kiểu tóc, màu sắc và dấu ấn sáng tạo trong từng lần làm tóc.</p><p>Mỗi thiết kế bắt đầu từ việc lắng nghe cá tính, chất tóc và mong muốn riêng của từng khách hàng. Không chạy theo một khuôn mẫu — cùng nhau tìm ra phiên bản phù hợp nhất với bạn.</p><p id="beerhair-aliases">Mình là Công Minh, làm tóc dưới tên Beerhair. Các tên Beer Hair, Congminh Hair và Minhbeer cũng là cách gọi khác của mình.</p><a class="btn" href="#booking" data-beer-book>Hẹn lịch với Beer</a></div></div></section>
 <section class="section tones" id="looks"><div class="wrap"><div class="head"><div class="eyebrow">Selected hair works</div><h2>Một chút cảm hứng cho mái tóc mới</h2><p>Những kiểu tóc và màu tóc Beer từng thực hiện. Bạn có thể gửi tên mẫu khi muốn Beer tư vấn.</p></div><div class="grid">
 <article class="look"><img src="./00.png?v=20261209" alt="Tóc dài đen uốn sóng" loading="lazy"><div><h3>Tóc dài đen uốn sóng</h3><p>Hair design · AnhbeerDesign</p></div></article>
