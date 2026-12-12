@@ -53,8 +53,8 @@
   if(!panel||!messages||!composer||typeof add!=='function')return null;
   let introAt=0,capPromise=null,allowed=false,card=null,inFlight=false;
   const composeFields=[...composer.querySelectorAll('input,button')];
-  function avail(){
-   if(capPromise&&Date.now()-introAt<15000)return capPromise;
+  function avail(force=false){
+   if(!force&&capPromise&&Date.now()-introAt<15000)return capPromise;
    introAt=Date.now();
    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),2500);
    capPromise=fetch(ENDPOINT+'?op=capabilities',{cache:'no-store',credentials:'omit',signal:ctrl.signal})
@@ -157,6 +157,12 @@
    messages.append(card);heading.focus();scroll();
   }
   return {
+   async startDirect(retry=false){
+    if(card){start();return true;}
+    const live=retry?await avail(true):(allowed||await avail());
+    if(!live)return false;
+    start();return true;
+   },
    async maybeStart(value){
     if(card)return true;
     const booking=isBookingIntent(value),personal=containsContact(value);

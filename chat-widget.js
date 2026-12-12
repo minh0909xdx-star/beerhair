@@ -35,10 +35,50 @@
   el.append(document.createTextNode(safe.slice(start)));
  }
  const add=(text,who='bot')=>{const el=document.createElement('div');el.className='bc-msg '+who;if(who==='bot')renderBot(el,text);else el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el};
- const open=()=>{panel.classList.add('is-open');launcher.setAttribute('aria-expanded','true');input.focus()};
+ const open=(focusInput=true)=>{panel.classList.add('is-open');launcher.setAttribute('aria-expanded','true');if(focusInput)input.focus()};
  const close=()=>{panel.classList.remove('is-open');launcher.setAttribute('aria-expanded','false')};
  launcher.addEventListener('click',()=>panel.classList.contains('is-open')?close():open());
  panel.querySelector('.bc-close').addEventListener('click',close);
+ function showContactChoices(){
+  const choices=document.createElement('div');choices.className='bc-contact-choices';
+  for(const [name,href] of [['Zalo','https://zalo.me/0397884473'],['Facebook','https://www.facebook.com/anhbeerisme.12']]){
+   const link=document.createElement('a');link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=name;choices.append(link);
+  }
+  return choices;
+ }
+ let loadingBooking=false,bookingError=null;
+ async function openBooking(retry=false){
+  open(false);
+  if(loadingBooking)return;
+  loadingBooking=true;bookingError?.remove();bookingError=null;
+  const pending=add('Đang mở form đặt lịch…');
+  try{
+   if(await booking?.startDirect(retry))return;
+  }catch{}finally{pending.remove();loadingBooking=false;}
+  bookingError=add('Chưa mở được form đặt lịch. Bạn có thể thử lại hoặc nhắn Beer để đặt hẹn.');
+  const actions=showContactChoices();
+  const button=document.createElement('button');button.type='button';button.textContent='Thử lại';button.addEventListener('click',()=>openBooking(true));
+  actions.prepend(button);bookingError.append(actions);messages.scrollTop=messages.scrollHeight;button.focus();
+ }
+ function askServicePrice(service){
+  open(false);
+  if(input.disabled||loadingBooking){panel.querySelector('.bc-book h3')?.focus();return;}
+  const question='Cho mình hỏi giá '+service+' tóc.';
+  const reply='Bạn muốn hỏi giá '+service+' tóc đúng không? Trước khi báo giá, cho Beer biết độ dài tóc của bạn nhé:\nS: ngang vai\nM: ngang lưng\nL: qua lưng.';
+  add(question,'user');
+  const msg=add(reply);
+  history.push({role:'user',content:question},{role:'assistant',content:reply});
+  msg.tabIndex=-1;msg.focus();
+ }
+ for(const el of document.querySelectorAll('[data-beer-book], [data-beer-price]')){
+  el.hidden=false;
+  el.addEventListener('click',event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   if(el.hasAttribute('data-beer-book'))openBooking();
+   else askServicePrice(el.dataset.beerPrice);
+  });
+ }
  async function send(text){
   const value=(text||'').trim();if(!value)return;
   if(await booking?.maybeStart(value)){if(input.value.trim()===value)input.value='';return;}
@@ -57,6 +97,7 @@
  }
  form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
  panel.querySelectorAll('.bc-quick button').forEach(b=>b.addEventListener('click',()=>{
+  if(b.textContent.trim()==='Đặt lịch'){openBooking();return;}
   if(b.textContent.trim()==='Gặp nhân viên'){
    add('Bạn muốn liên hệ Hikari qua kênh nào?','bot');
    const choices=document.createElement('div');choices.className='bc-contact-choices';
