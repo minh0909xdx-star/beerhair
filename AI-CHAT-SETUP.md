@@ -1,4 +1,6 @@
-# Kết nối AI tư vấn cơ bản cho HIKARI HAIR STUDIO
+# Cấu hình chatbot Cloudflare cũ (tham khảo)
+
+Website [beerhairdesgin](https://minh0909xdx-star.github.io/beerhair/) hiện dùng chatbot Vercel. Phần dưới là tài liệu của cấu hình cũ, không phải hướng dẫn cập nhật website đang chạy. Không thay địa chỉ API của website theo các bước này.
 
 ## Đã chuẩn bị
 - `worker.js`: backend Cloudflare Worker gọi OpenAI Responses API; API key chỉ nằm trong secret của Cloudflare.
@@ -23,4 +25,4 @@
 - Tuyệt đối không đặt OpenAI API key trong HTML/JS hoặc gửi key qua chat.
 - Tạo API key và bật billing/credit phù hợp trong OpenAI Platform; ChatGPT Plus/Free không bao gồm API usage.
 - Bản đầu là tư vấn AI cơ bản, chưa có hộp thư nhân viên, thông báo Telegram/Zalo, lưu lịch sử trên máy chủ hoặc chống spam nâng cao.
-- Khi khách cần tư vấn chuyên sâu, AI hướng dẫn liên hệ số 0356.778.663 hoặc đặt lịch tại https://salonso.net/hikari-salon.
+- Đặt lịch trực tiếp trên website. Nếu cần tư vấn thêm hoặc hỏi địa điểm hẹn, liên hệ Anh Beer qua Zalo hoặc số 0397 884 473. Địa chỉ hiện không công bố trên web.
