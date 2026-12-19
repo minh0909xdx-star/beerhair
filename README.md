@@ -1,4 +1,4 @@
-# HIKARI HAIR STUDIO 2.0
+# beerhairdesgin
 
 Website direction: mobile-first, Japanese minimalism, warm cream / beige / brown palette.
 
@@ -8,15 +8,13 @@ Website direction: mobile-first, Japanese minimalism, warm cream / beige / brown
 - Salon story, services, brand commitments
 - Seven video slots
 - Gallery section
-- Booking CTA connected to Salonso
-- Contact details, TikTok and Google Maps links
+- Direct booking on the website
+- Facebook, Zalo and hotline contact options
 
-## Verified details
-- HIKARI HAIR STUDIO
-- 15 Tân Quý, Tân Sơn Nhì, TP.HCM
-- Hotline: 0356788663
-- TikTok: https://www.tiktok.com/@hikari.salon
-- Booking: https://salonso.net/hikari-salon
+## Booking and contact
+- Website and booking: https://minh0909xdx-star.github.io/beerhair/
+- Hotline and Zalo: 0397 884 473
+- The appointment location is not published. Contact Anh Beer on Zalo or by phone for directions.
 
 ## Video assets located in the Library
 Seven MP4 files were found and are intended for the seven video slots:
