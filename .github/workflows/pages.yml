@@ -24,6 +24,9 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Exclude retired feedback photos from Pages
+        shell: bash
+        run: rm -f -- assets/feedback/review-{01..20}.webp
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
