@@ -1,28 +1,7 @@
-# Cấu hình chatbot Cloudflare cũ (tham khảo)
+# Chatbot trên beerhairdesgin
 
-Website [beerhairdesgin](https://minh0909xdx-star.github.io/beerhair/) hiện dùng chatbot Vercel. Phần dưới là tài liệu của cấu hình cũ, không phải hướng dẫn cập nhật website đang chạy. Không thay địa chỉ API của website theo các bước này.
+[Website beerhairdesgin](https://minh0909xdx-star.github.io/beerhair/) sử dụng chatbot của [dự án Vercel riêng](https://github.com/minh0909xdx-star/hikari-hair-studio-2). Địa chỉ API đang dùng được khai báo trong `index.html`; giao diện chat nằm trong `chat-widget.js`.
 
-## Đã chuẩn bị
-- `worker.js`: backend Cloudflare Worker gọi OpenAI Responses API; API key chỉ nằm trong secret của Cloudflare.
-- Widget `chat-widget.js`: gửi câu hỏi tới backend, giữ tối đa 8 lượt hội thoại gần nhất.
-- Dữ liệu bảng giá lấy từ `hikari-knowledge.json` trên GitHub.
+Hai tệp `worker.js` và `api/chat.js` trong kho website là bản cũ, không dùng cho website hiện tại. Không triển khai lại các bản này hoặc thay địa chỉ API đang dùng bằng chúng. Không đưa khóa API vào mã công khai.
 
-## Cần hoàn tất trên tài khoản Cloudflare (không thể làm thay khi chưa được cấp quyền)
-1. Đăng nhập https://dash.cloudflare.com/ và mở Workers & Pages.
-2. Tạo Worker tên `hikari-chat-api`.
-3. Dán toàn bộ nội dung file `worker.js`, rồi Deploy.
-4. Vào Settings > Variables and Secrets, thêm:
-   - Secret: `OPENAI_API_KEY` = API key tạo tại https://platform.openai.com/api-keys
-   - Variable: `ALLOWED_ORIGIN` = `https://minh0909xdx-star.github.io`
-   - Variable (tuỳ chọn): `OPENAI_MODEL` = `gpt-4.1-mini`
-5. Redeploy Worker sau khi thêm biến. Sao chép URL dạng `https://hikari-chat-api.<ten-tai-khoan>.workers.dev`.
-6. Trong `index.html`, thêm dòng sau trước script chat-widget.js:
-   `<script>window.HIKARI_CHAT_API_URL="https://hikari-chat-api.<ten-tai-khoan>.workers.dev";</script>`
-   Thay bằng URL Worker thật.
-7. Commit/push, đợi GitHub Pages cập nhật và thử hỏi: “Nhuộm tóc giá bao nhiêu?”, “Salon mở cửa mấy giờ?”, “Tôi muốn đặt lịch”.
-
-## Bảo mật và giới hạn
-- Tuyệt đối không đặt OpenAI API key trong HTML/JS hoặc gửi key qua chat.
-- Tạo API key và bật billing/credit phù hợp trong OpenAI Platform; ChatGPT Plus/Free không bao gồm API usage.
-- Bản đầu là tư vấn AI cơ bản, chưa có hộp thư nhân viên, thông báo Telegram/Zalo, lưu lịch sử trên máy chủ hoặc chống spam nâng cao.
-- Đặt lịch trực tiếp trên website. Nếu cần tư vấn thêm hoặc hỏi địa điểm hẹn, liên hệ Anh Beer qua Zalo hoặc số 0397 884 473. Địa chỉ hiện không công bố trên web.
+Khách đặt lịch trực tiếp trên website. Địa điểm hẹn chưa công bố trên web; khách có thể hỏi Anh Beer qua [Zalo](https://zalo.me/0397884473) hoặc gọi 0397 884 473.
