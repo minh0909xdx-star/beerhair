@@ -27,6 +27,9 @@ jobs:
       - name: Exclude retired feedback photos from Pages
         shell: bash
         run: rm -f -- assets/feedback/review-{01..20}.webp
+      - name: Exclude legacy chatbot sources from Pages
+        shell: bash
+        run: rm -f -- worker.js api/chat.js
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
